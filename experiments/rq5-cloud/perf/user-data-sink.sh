@@ -12,9 +12,9 @@ set -euo pipefail
 
 SESSION=""            # filled by launch.sh
 # ---- engine release (same values as cost/user-data.sh; decision D5); refuses to run while unfilled
-VTOP_VERSION=0.10.4
-VTOP_COMMIT="be5b419ed0658e217284e8324caaff31f39622c5"   # tag v0.10.4, squash of #899 (decision D16); checked 2026-11-22
-TARBALL_SHA256="0266c37b1f8740793f71724cddc5283c0aceb8faeda4e6bdea0d714ca8f37c84"   # = SHA256SUMS entry (SHA256SUMS 90e807f5…); cosign verify-blob OK (release.yml@refs/tags/v0.10.4), 2026-11-22
+VTOP_VERSION=0.11.1
+VTOP_COMMIT="a7b4491e5b605551554c13a02978fd6319612b25"   # tag v0.11.1 (decision D18); checked 2026-11-23
+TARBALL_SHA256="e41d4e384d7bafc14393ab8f7976b0ac56069baeb2d70e37bf4e6d1a203e9b60"   # = SHA256SUMS entry (SHA256SUMS 63a48b0e…); cosign verify-blob OK (release.yml@refs/tags/v0.11.1), 2026-11-23
 TARGET=aarch64-unknown-linux-gnu
 BUCKET=vtop-eval-XXXXXXXXXXXX
 STAGE=perf

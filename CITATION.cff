@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite it as below."
 type: dataset
 title: "Research artifact: A Verification-Bound Commit and Recovery Protocol for Heterogeneous Telemetry Archival"
-abstract: "Model, fault-injection harnesses, independent oracle, raw run records, analysis, tables and figures behind the paper. Version 1.1.0 is pinned to vtop-engine v0.10.4 (be5b419); v0.10.2 (0abf116) and v0.7.0 (6c8f386) are kept as archived builds, never merged."
+abstract: "Model, fault-injection harnesses, independent oracle, raw run records, analysis, tables and figures behind the paper. Version 1.2.0 is pinned to vtop-engine v0.11.1 (a7b4491); v0.10.4 (be5b419), v0.10.2 (0abf116) and v0.7.0 (6c8f386) are kept as archived builds, never merged."
 authors:
   - family-names: Suliman
     given-names: Tamir
     affiliation: "Department of Computational and Data Sciences, George Mason University"
-version: "1.1.0"
-date-released: "2026-11-22"
+version: "1.2.0"
+date-released: "2026-12-07"
 license: [MIT, CC-BY-4.0]
 doi: "10.5281/zenodo.24124443"
 identifiers:

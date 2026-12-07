@@ -296,3 +296,84 @@ the faithful emulation, the fsynced states and stable object keys; it is not att
   valid #663 policed-uplink check. Details: `experiments/rq5-cloud/wan/results/combined/ANALYSIS.md`.
 - **E-RQ5-SCALE** (H3.7): 1, 2, 4, 8 independent engines on 8 × t4g.large into one bucket: aggregate 46.6 → 373.1 MiB/s,
   scaling efficiency 1.00 at N = 8 (CI 0.985–1.021), 198/198 engine-runs pass, 0 unsafe, 0 S3 throttling.
+
+## Re-pin to vtop-engine v0.11.1 (2026-11-23; decision D18)
+
+The paper's build is now the official v0.11.1 release (a7b4491e = v0.11.0 + #932). Every local campaign and AWS leg
+ran on it; numbers in `analysis/v0111/summary.json` and `analysis/v0111/NUMBERS.md` (v0.10.4 vs v0.11.1),
+checked by `analysis/scripts/verify_v0111_data.py`. Release facts, gates and the per-leg status:
+`experiments/REPIN-v0111-STATUS.md`, `state-machine/v0111-repin-notes.md`. The v0.11.x archive path is pipelined
+(#892): up to `max_concurrent_batches` windows in flight, ledger rows written in seal order before upload (#924),
+commits from the front of a per-source-type queue. Bounded model of that path:
+`state-machine/results/20261122-v011-pipelined.md`.
+
+Safety is unchanged (0 unsafe in every local and cloud cell; RQ2 cell for cell). Two findings enter the paper:
+
+1. **Pre-release data loss caught by the RQ1 oracle (fixed by #924 before v0.11.0).** On vtop-engine main
+   08e072a0 (pre-#924; upload tasks wrote their own ledger rows, so out of read order), the RQ1 crash harness
+   (`rq1-source-safety/code/exp_crash.py`, scenario power-loss = SIGKILL + WAL power-loss cut, `--scenarios
+   file-mix,spool-mix,power-loss --trials 1 --kills 3 --seed 20261110`, 2026-11-22) left, after life 0's SIGKILL
+   (the WAL cut dropped 0 commits), a durable ledger row for ssh.log [20971191, 25165417) and **no row** for the
+   earlier range [16776990, 20971191). Life-1 recovery committed up to 16,776,990, marked the later row
+   REPLAY_REQUIRED and rewound the file to its start, 20,971,191, above the committed point (the file adapter sets
+   `read_byte = max(start, committed_byte)`), so the read head moved forward past the unrecorded range: those
+   4,194,201 bytes of ssh.log were never archived while committed progress passed them, and later lives lost more.
+   Oracle record: unsafe at crash 2 / final 1, complete False, `lost_bytes` 56,640,517 (source bytes beyond the
+   contiguous verified prefix after the drain, not the size of the first hole). Reproduced on the same build with the same hole (`--scenarios power-loss --trials 3 --kills 3
+   --seed 20261110`, trial t01, kill 0; the ledger-contiguity check flags the hole at kill 0, before the loss), and not
+   reproduced on PR #924 head 8f9bc20e (36 completed trials, 0 unsafe, 0 lost, 0 ledger holes in 148 snapshots) nor on
+   the released v0.11.0 / v0.11.1 binaries (gate G1b/G5: 22 trials each, 0 unsafe, 0 lost, 0 holes). The fix (#924:
+   a window's BATCHING row is written in seal order before its task takes an upload slot; the task updates that
+   row; a refused insert stops later rows of the unit in the pass) is in both releases.
+   Evidence (copied from the git-ignored `.tmp/v0110-prerelease-finding/`, binaries and raw engine dirs not kept):
+   `experiments/rq1-source-safety/results/20261122-prerelease-08e072a0/` (`FINDING.txt`, `smoke-main.txt`,
+   `smoke-main-08e072a0/trials.jsonl` + `run.json`, `ctl-main-power-loss/{trials.jsonl,run.json,contiguity.json}`,
+   `smoke-8f9bc20e.md`, `smoke-8f9bc20e.txt`, `smoke-8f9bc20e-fixed.txt`); mechanism in `experiments/REPIN-v0110.md`
+   F1.4; the model replays the same shape (`state-machine/results/20261122-v011-pipelined.md`: rows written by tasks,
+   I2 violated after one kill with two windows in flight, 121 states).
+2. **One VTOP SIGKILL trial re-archived data (E-RQ5-PERF, Sydney leg).** Trial `016-kill-vtop-sha256-store-r0` of
+   `rq5-cloud/perf/results/20261123T074943Z-apse2-broker-i-0e4683214148dd05c/results/runs.jsonl`: complete, 0 unsafe,
+   0 lost committed records, **2 duplicate objects / 118,318 duplicate records** (oracle). The other four v0.11.1
+   VTOP kill trials (3 in us-east-1, 1 in Sydney) and every local RQ1/RQ4 and WAN SIGKILL trial: 0 duplicates.
+   At-least-once permits it; "no duplicate after SIGKILL" no longer holds as a blanket statement.
+   Cause (vtop-engine maintainers, from the trial's engine.jsonl.gz, 2026-11-23): at the kill partition 1 had two
+   windows in flight out of order; the lower p1-2536302-2572928 was only OBJECT_UPLOADED (→ REPLAY_REQUIRED), the
+   upper p1-2572929-2691246 (118,318 records) already VERIFIED. Recovery rewound to 2536302 and held the VERIFIED
+   range; the lower range was rebuilt exactly and reused its key (#626/#688), but the re-read past it was cut into new
+   windows (p1-2572929-2670562, p1-2670563-2759999) with new keys, so 2 objects duplicate the held VERIFIED one, which
+   was then committed too. No loss; the commit rule held. A new duplicate path introduced by pipelining (an upper
+   window can verify before a lower one); fix planned for v0.11.2 (the held VERIFIED window becomes a recorded cut).
+   No paper re-run needed.
+
+Other moved numbers (all in NUMBERS.md): RQ3 local compressed drops 6.7--16.9% (resolved on BGL and HDFS only),
+uncompressed 1.7/8.8/10.1% (SSH unresolved), measured on a loaded host (1-min load 7--14, another project's VM;
+absolute MiB/s 10--16% below v0.11.0, drops comparable; a quiet re-run is optional). S3 in-region: read-back
+6.7--8.0% (SSH unresolved), store SHA-256 resolved on no dataset. WAN read-back 6.8--39.5%, growing with RTT
+(66--201 ms). SCALE 171.7 → 1,372.1 MiB/s at 1 → 8 engines. PERF: VTOP store SHA-256 35.0 MiB/s in-region and 35.4
+from Sydney; Confluent 1.08x VTOP in-region (resolved), 0.66x from Sydney; size-only vs store SHA-256 unresolved in
+both legs. #927 was not exercised by any cell.
+
+## Engine benchmark round on one EC2 host (vtop-engine v0.11.1, c6i.4xlarge, 2026-11-23/24)
+
+The vtop-engine project's own benchmarks, run on one `c6i.4xlarge` in `us-east-1a` on the paper's build (v0.11.1,
+a7b4491e). Answers: `hypotheses.md` H4.4, H3.8, H3.9, H4.5 (post hoc, indicative). Run files and tarball sha256:
+`experiments/rq5-cloud/bench-c6i-v0111/PROVENANCE.md`; checks: `analysis/scripts/verify_c6i_round.py`.
+
+- **Kafka topic to MinIO under `kill -9` (#746, 9 runs x 3 kills per tool):** VTOP 0 gaps, 0 duplicates, 0 torn,
+  0 orphan objects; Kafka Connect S3 sink (Lenses 12.1.2, exactly-once) 0 gaps, 0 duplicates, 6 bookkeeping orphans
+  per run; Vector 0.61.0 with acknowledgements 51,621 duplicate records in each K2 run; Vector with a disk buffer
+  34,705--44,841 duplicates in every K1/K2 run and 934 records missing in one K2 run.
+- **Policed long link (#747, 100 ms, 10 Mbit/s policer, 48 x 20 MiB, one run each):** VTOP 48/48 in 1,638.70 s;
+  aws-cli 48/48 (2,618.70 s); s5cmd 48/48 (1,083.97 s); rclone 34/48 at the 3,600 s limit; no mismatched object.
+- **Uncompressed objects on Linux (nocomp, 3 runs per cell):** SHA-256 vs size-only, tmpfs store, W = 8: 306.13 vs
+  318.86 MiB/s (-4.0%), +2.08 CPU s/GiB; EBS gp3 store bound at 142.38--143.86 MiB/s. 0.11.1 vs 0.11.0 system
+  CPU per GiB -7.9 to -12.1% (EBS), -5.7 to +3.4% (tmpfs), throughput within 1.1%.
+- **Files under kills and rotation (#748, file source, 3 runs per cell, added 2026-11-24):** VTOP 0 gaps in every
+  crash (K1, K3 x3; K2 one run) and rotation run (K4 and stopped-while-rotating, `rename` and `copytruncate`);
+  duplicates 0 under kills, **2,031 per run in all 6 stopped-while-rotating runs** (the committed lines of the active
+  file, archived again under the rotated name: at-least-once replay). VTOP K2: 1 kill in 3 runs, because the tap
+  counts VTOP's bucket-creation request (409) as PUT 1 and K2 fires only on a 2xx answer (harness finding). Fluent Bit
+  5.2.0 `durable` lost 1,956--8,313 lines in each of 9 K1--K3 runs; Vector 0.61.0 lost lines with `copytruncate` (both
+  profiles) and, with a disk buffer, under K4 `rename` (8,319--8,526 per run).
+- **Not in the paper:** #596, #597, #599, s29 (the engine's replicated log, outside the scope), #746
+  `verify-fault` (no tool read a selected object back, so nothing was tested).

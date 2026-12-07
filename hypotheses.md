@@ -461,7 +461,7 @@ log shippers (Vector, Fluent Bit) use per-source mechanisms.
 **Prediction:** capability matrix (qualitative) plus per-source fault
 outcomes.
 **Test:** E-RQ4-B and documentation review (versioned docs only).
-**Status:** PARTLY ANSWERED. **Answer:** Confluent's S3 Sink is a Kafka Connect sink and takes only Kafka; VTOP applied one commit rule to Kafka (E-RQ4-B), files and spools (E-RQ1-F). Vector and Fluent Bit (log shippers) were run with Kafka input in the RQ4 matrix (C23); per-source (file/spool) fault outcomes for them were not measured.
+**Status:** PARTLY ANSWERED. **Answer:** Confluent's S3 Sink is a Kafka Connect sink and takes only Kafka; VTOP applied one commit rule to Kafka (E-RQ4-B), files and spools (E-RQ1-F). Vector and Fluent Bit (log shippers) were run with Kafka input in the RQ4 matrix (C23); per-source (file/spool) fault outcomes for them were not measured. **Update 2026-11-24 (post hoc, indicative):** file-source outcomes for Vector and Fluent Bit under kills and rotation were measured on one EC2 host in the engine project's harness: H4.5.
 
 ## Re-pin to vtop-engine v0.10.4 (decision D16, 2026-11-22): answers re-checked
 
@@ -501,3 +501,124 @@ Answers above that name v0.10.2 stay as the record of that build; these are the 
   1.7 / 5.6 s, 0 duplicates. Faults: sinks 30/30 unsafe (26/26 RQ4-comparable); VTOP damage after verification
   8/10, before it 2/10 (6.3, 18.1 ms); scrub flagged 10/10. One Vector drain failed only on the oracle's tie-break
   for identical records and was re-judged complete (`rq5-cloud/perf/LESSONS.md`).
+
+## Engine benchmark round on one EC2 host (vtop-engine v0.11.1, 2026-11-23/24): answers
+
+The vtop-engine project ran its own benchmarks on one EC2 `c6i.4xlarge` (`us-east-1a`) on the v0.11.1 release
+(a7b4491e), the paper's build. These hypotheses were written **after** the runs (post hoc), against the paper's
+claims, so they record what the data show rather than a prediction tested blind. Run files, tarball sha256 and the
+build mapping: `experiments/rq5-cloud/bench-c6i-v0111/PROVENANCE.md`; every number below is recomputed by
+`analysis/scripts/verify_c6i_round.py`. One host class and few runs per cell: indicative only.
+Excluded from the paper (and from these answers): #596, #597, #599 (re-run pending) and s29 (#923), which measure the
+engine's Kafka-compatible replicated log, outside the paper's claims (scope file §8: "VTOP's native replicated
+broker, Raft metadata coordination, and leader fencing" are out of scope); #746 `verify-fault`
+(exercised no tool's verification, see H4.4). #748 (files under kills and rotation) was added on 2026-11-24 when its
+data arrived: H4.5.
+
+### H4.4 Kill safety against a Kafka Connect S3 sink and Vector, in a second harness (#746)
+**Claim:** In the engine project's archive benchmark, which uses its own fault injector and an independent checker
+that reads every object (not this study's proxy and oracle), VTOP's commit rule leaves no record of the topic missing
+from the archive after repeated `kill -9`, at the store-request points and at random times; duplicates are allowed
+(at-least-once).
+**Prediction:** VTOP `gaps` = 0 in every kill run; duplicates possible but bounded by replayed windows.
+**Test:** `archive_compare` (tag 0.11.1), plans `hosted-store-kills` and `hosted-time-kills-fault`; one topic of
+100,000 records of 1 KiB (JSON), 3 partitions, one Kafka 4.3.2 node (KRaft, RF 1); store: the lab MinIO build;
+tools in containers limited to 2 CPUs, 2 GiB: VTOP `strong` (offsets committed after VERIFIED; gzip-6; 32 MiB or
+60 s objects; `max_concurrent_batches` 8), Vector 0.61.0 `acks` and `disk-buffer`, Kafka Connect S3 sink (Lenses
+Stream Reactor 12.1.2) `exactly-once`. Kill kinds: K1 `kill -9` at the start of the N-th PUT, K2 right after the
+store answered it (both through the S3 tap), K3 at a seeded time; 3 kills per run, restart at once, 3 runs per kind;
+then quiescence and the checker (`gaps`, `duplicates`, `torn_objects`, `orphan_objects`).
+**Status:** SUPPORTED (indicative: one host, 9 kill runs = 27 kills per tool). **Answer (2026-11-24; files
+`experiments/rq5-cloud/bench-c6i-v0111/746-*/archive.csv` and `kills.csv`):**
+- VTOP: 0 gaps, 0 duplicates, 0 torn, 0 orphan objects in all 9 kill runs; 100,000 of 100,000 present in each.
+  No duplicate here does not make VTOP exactly-once (the PERF Sydney trial on the same release re-archived 118,318
+  records; RESULTS.md, D18 finding 2).
+- Connect S3 sink (exactly-once): 0 gaps, 0 duplicates in all 9; 6 orphan objects per run (its `.indexes/` and
+  `.temp-upload/` bookkeeping, a floor by design).
+- Vector `acks`: 0 gaps; 51,621 duplicate records in each K2 run, 0 in K1 and K3.
+- Vector `disk-buffer`: duplicates 34,705 / 34,711 / 34,712 (K1) and 44,841 / 41,801 / 41,963 (K2), 0 in K3;
+  **934 records missing** in one K2 run (99,066 of 100,000 present).
+- Every tool: 0 torn objects; smoke 10,000 of 10,000 present (Connect JSON-equal, it re-serializes values).
+- `verify-fault` (one object in ten gets a bit flipped in read-back bodies): `corrupted_read_back` 0 for every tool
+  and run, so no byte was flipped and the cell tested no tool's verification; VTOP verified with the store's
+  checksum (close-answers sheet: tap trace HEAD and PUT only). Not reported in the paper.
+- Limits: MinIO, not S3; the engine project's harness and checker, not this study's oracle; `vtop_commit` in the
+  rows names the harness commit 14edf8bc (the engine is the tag's, PROVENANCE.md); seconds to the first object after
+  a restart are dominated by each tool's batch age (60 s) and are not used.
+
+### H3.8 Completion over a policed long link, against general upload tools (#747)
+**Claim:** Behind a delayed and policed uplink, VTOP's verification-gated upload still completes every object
+(complements H3.6's policer check in four regions).
+**Prediction:** VTOP 48 of 48 objects committed and intact within the 3,600 s limit.
+**Test:** `link_compare` (pristine tag), plan `hosted`, cell `committed`: 48 seeded incompressible files of 20 MiB
+(1,006,632,960 B) to the lab MinIO through a netem middlebox (100 ms delay, 10 Mbit/s policer), one repetition per
+tool; VTOP file source `whole_file`, SHA-256, `require_strong_verification` true, compression none; aws-cli 2.40.3
+(`exit-code`), rclone 1.76.0 (`size-and-checksum`), s5cmd 2.3.0 (`exit-code`). "Committed" is the harness's own
+read-back of every object by SHA-256 against the seed's manifest.
+**Status:** SUPPORTED (n = 1 per tool). **Answer (`experiments/rq5-cloud/bench-c6i-v0111/747/link.csv`):** VTOP 48 of
+48 in 1,638.70 s; aws-cli 48 of 48 in 2,618.70 s; s5cmd 48 of 48 in 1,083.97 s; rclone 34 of 48, `failed`, exit
+`timeout` at 3,600.23 s. `objects_mismatched` 0 and `objects_extra` 0 for every tool. Not a throughput ranking
+(one run, link-bound; the aws-cli row's calibration fell from 0.519 to 0.311 Mbit/s during its run).
+
+### H3.9 Uncompressed verification cost on Linux, and release 0.11.1's write fix (nocomp)
+**Claim:** On Linux, SHA-256 verification of uncompressed objects costs little throughput on the local store, and
+release 0.11.1 (1 MiB buffered writes for uncompressed objects, #932) does not cost CPU or throughput against 0.11.0
+(the macOS regression #932 fixed: `experiments/rq3-cost-ablation/results/20261123-v0110-nocomp-diag/`).
+**Prediction:** sha256 within ~10% of size-only (uncompressed); 0.11.1 system CPU per GiB ≤ 0.11.0's.
+**Test:** nocomp driver (Linux port of `diag_nocomp.py`/`diag_rusage.py`; config = `vtoplab.Run._write_config`),
+published release archives of 0.11.0 and 0.11.1 (SHA256SUMS checked), Loghub BGL (743,185,031 B, SHA-256 checked),
+LocalFS store, 16 MiB batches, compression none, size-only (`checksum none`, strong false) or SHA-256, W = 1 or 8;
+store on the EBS gp3 data volume (`data`) or on tmpfs; 3 runs per cell, cells alternated; steady MiB/s by
+`exp_cost.one_run_mode`'s rule, CPU from wait4.
+**Status:** SUPPORTED (n = 3 per cell, medians, no CI: indicative). **Answer
+(`experiments/rq5-cloud/bench-c6i-v0111/nocomp/results.jsonl`, `summary.txt`):** 60 of 60 runs drained. v0.11.1,
+W = 8, tmpfs: size-only 318.86 MiB/s, SHA-256 306.13 MiB/s (−4.0%), +2.08 CPU s/GiB (3.915 → 5.995); W = 1:
+320.46 → 295.78. On the EBS volume all four uncompressed cells ran at 142.38–143.86 MiB/s (bounded by the volume).
+0.11.1 vs 0.11.0 system CPU per GiB: −7.9 to −12.1% on the EBS volume, −5.7 to +3.4% on tmpfs; uncompressed
+throughput within ±1.1%. The paper's macOS RQ3 numbers (loaded host) are not replaced: this is a second host class.
+
+### H4.5 Files under kills and rotation, against Fluent Bit and Vector (#748)
+**Written after the runs (post hoc), 2026-11-24; indicative.** Extends H4.3 (per-source outcomes for the log
+shippers, which the RQ4 matrix ran with Kafka input only) and the "not tested: file rotation and `copytruncate`"
+note of H1.3 / H1.4, in the engine project's harness, not this study's oracle.
+**Claim:** In the engine project's spool benchmark (file source; size rotation by `rename` or `copytruncate`; an
+independent checker that reads every object and counts unique sequence numbers), VTOP's commit rule leaves no line
+missing after repeated `kill -9` at store-request points (K1, K2), at random times (K3) and right after a rotation
+(K4), nor after rotations that happen while it is stopped; duplicates are allowed (at-least-once).
+**Prediction:** VTOP `gaps` = 0 in every crash and rotation run; duplicates possible on replay.
+**Test:** `spool_compare` (pristine tag checkout, 0.11.1), plans `hosted-crash` and `hosted-rotation` run with
+`--host-class dedicated` (tools limited to 2 CPUs, 2 GiB, no swap); store: the lab MinIO build. Generator: RFC 5424
+lines of 200 bytes, each with a unique id, into `/spool/file/app.log`, rotated by size; rotated files are never
+deleted and are the ground truth. Tools: VTOP `strong` (file source; cursor after VERIFIED; gzip-6; 32 MiB or 60 s
+objects), Fluent Bit 5.2.0 `durable` (`storage.type filesystem`, `storage.sync full`, `db.sync full`), Vector 0.61.0
+`acks` (sink acknowledgements, memory buffer) and `disk-buffer`. Cells (3 runs each): crash-K1/K2/K3 (1,600,000
+lines, 16 MiB rotation, `rename`, 3 kills per run, N drawn from 1–3); crash-K4-rotation (rotate, kill within
+0–500 ms, write 10,000 lines, restart; 3 per run; 130,000 lines in all) and down-while-rotating (drain a third, stop,
+rotate twice with 33,333 lines after each, start; 99,999 lines), both in `rename` and `copytruncate`; smoke 10,000
+lines.
+**Status:** SUPPORTED for gaps (indicative: one host, 3 runs per cell), with two findings. **Answer (files
+`experiments/rq5-cloud/bench-c6i-v0111/748/spool-hosted-{crash,rotation}-v0111/spool.csv`, `kills.csv`):**
+- VTOP: `gaps` 0, torn 0, orphan 0, unexpected 0 in every row with counts: crash-K1 x3 and crash-K3 x3 (1,600,000 of
+  1,600,000 each), crash-K2 run 3, crash-K4 x3 per style (130,000 of 130,000), down-while-rotating x3 per style
+  (99,999 of 99,999). Duplicates 0 in every crash cell; **2,031 in each of the 6 down-while-rotating runs**.
+- Why 2,031: the preload of 33,333 lines leaves `app.log` at bytes 0–408,231 (2,031 lines of 201 bytes), which VTOP
+  committed before the stop. The first rotation while VTOP is down moves those bytes to `app.log.4` (renamed, or
+  copied before the truncation); on restart VTOP has no cursor for that path and archives it again under a key that
+  contains the path ("no object for range b0-408231 of /spool/file/app.log.4 is stored yet"; the earlier key for
+  `app.log` has the same inode and digest), and reads the new `app.log` from byte 0 ("file replaced (inode 4980789 ->
+  4980869)"; copytruncate: "file content replaced at the same inode"), so no line is lost
+  (`748/evidence/*down-while-rotating-1*`). At-least-once replay, never exactly-once.
+- VTOP crash-K2: only 1 kill in 3 runs (runs 1 and 2 `failed`, "no K2 kill fired: the tool went idle before the
+  first trigger"; run 3 1 of 3, left out of comparative totals). Harness cause: the tap counts VTOP's bucket-creation
+  `PUT /bench/` (answered 409; `create_bucket: true`) as PUT 1 of each life, and K2 fires only on an answer below 300,
+  so every K2 trigger with N = 1 cannot fire (`748/evidence/vtop-strong-crash-K2-1-file-rename.tap.csv`); K1 triggers
+  with N = 1 killed VTOP at that request, before its first object write (`...K1-2...tap.csv`).
+- Fluent Bit `durable`: lines missing in 9 of 9 crash-K1..K3 runs, 1,956–8,313 per run (44,825 in all); duplicates up
+  to 106,765 per run; 0 gaps in the rotation cells; copytruncate duplicates 18,702–24,790 (K4) and 2,031 (stopped).
+- Vector `acks`: 0 gaps under K1–K3 (duplicates up to 224,592 per run); copytruncate: 10,000 missing and 10,000
+  duplicated per K4 run, 2,031 missing and 2,031 duplicated per stopped run; `rename` rotation 0/0.
+- Vector `disk-buffer`: 0 gaps under K1–K3 (duplicates up to 525,788 per run); K4 `rename` 8,319–8,526 missing per
+  run, K4 copytruncate 10,000–14,645; stopped copytruncate 2,031 missing per run.
+- Smoke: every tool 10,000 of 10,000, 0 duplicates. No torn object for any tool.
+- Limits: MinIO, not S3; the engine project's harness and checker; file source only (no syslog-spool variant, no
+  OpenTelemetry Collector); correctness only (no throughput, CPU or latency); no power-cut survival; one host class.

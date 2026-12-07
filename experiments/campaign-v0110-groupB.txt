@@ -1,0 +1,43 @@
+== RQ1 Kafka campaign Mon Nov 23 06:06:26 CET 2026
+-- load { 8.14 5.65 3.66 }
+ssh-p1 t00 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.001s
+ssh-p1 t01 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.01s
+ssh-p1 t02 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.012s
+ssh-p1 t03 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.001s
+ssh-p1 t04 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.001s
+ssh-p1 t05 kills=2 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.016s
+ssh-p1 t06 kills=3 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.022s
+ssh-p1 t07 kills=3 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=0.032s
+hdfs-p4 t00 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=2.683s
+hdfs-p4 t01 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=8.749s
+hdfs-p4 t02 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=3.589s
+hdfs-p4 t03 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=8.009s
+hdfs-p4 t04 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=8.237s
+hdfs-p4 t05 kills=4 unsafe=0/0 complete=True lost=0 dupobj=0 duprec=0 drain=8.048s
+== RQ4 VTOP side (the three sinks are unchanged and not re-run) Mon Nov 23 06:11:14 CET 2026
+-- load { 16.70 8.32 5.19 }
+vtop      ssh-p1 corrupt t00 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.84s
+vtop      ssh-p1 corrupt t01 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.75s
+vtop      ssh-p1 corrupt t02 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.74s
+vtop      ssh-p1 corrupt t03 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.63s
+vtop      ssh-p1 corrupt t04 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.8s
+vtop      ssh-p1 corrupt t05 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.66s
+vtop      ssh-p1 corrupt t06 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.49s
+vtop      ssh-p1 corrupt t07 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.65s
+vtop      ssh-p1 corrupt t08 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.61s
+vtop      ssh-p1 corrupt t09 unsafe=0/0 lost_committed=0 bad=1 complete=True dupobj=0 7.62s
+vtop      ssh-p1 lost    t00 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.54s
+vtop      ssh-p1 lost    t01 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.7s
+vtop      ssh-p1 lost    t02 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.66s
+vtop      ssh-p1 lost    t03 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.74s
+vtop      ssh-p1 lost    t04 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.93s
+vtop      ssh-p1 lost    t05 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.62s
+vtop      ssh-p1 lost    t06 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.61s
+vtop      ssh-p1 lost    t07 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.58s
+vtop      ssh-p1 lost    t08 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.64s
+vtop      ssh-p1 lost    t09 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 7.83s
+vtop      hdfs-p4 kill    t00 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 26.58s
+vtop      hdfs-p4 kill    t01 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 24.62s
+vtop      hdfs-p4 kill    t02 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 24.15s
+vtop      hdfs-p4 kill    t03 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 24.73s
+vtop      hdfs-p4 kill    t04 unsafe=0/0 lost_committed=0 bad=0 complete=True dupobj=0 24.41s

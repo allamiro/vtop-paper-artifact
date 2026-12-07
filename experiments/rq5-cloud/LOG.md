@@ -442,3 +442,104 @@ something. Format: time — actor — action — result — evidence.
   the rSCAP lab's resources (`rscap-eval-*`, recreated today for its 3.18.3 retest), SageMaker/DeepRacer leftovers.
 - Cost Explorer (estimated, read by the rSCAP lab agent before its run): November vtop $2.17, rscap $4.29, untagged
   $2.88; re-check after Cost Explorer catches up.
+
+## 2026-11-23 — Re-pin to v0.11.0 (decision D18): release verified, pins rewritten, AWS legs NOT launched
+- — operator (C47) — v0.11.0 released 2026-11-23 04:55:22Z. Tag object 273a7603 points to commit
+  **cc91bcd1ca656c3011713810d8e5e52f41da3711**. Verified locally in `.tmp/vtop-engine-v0.11.0-dl/`:
+  - SHA256SUMS c60b7006…405c; aarch64 gnu tarball 05bbc2c9…1532070 (the VM pin), darwin tarball 04aba8e7…a892d and
+    x86_64 gnu 1ec8165a…6509e all match;
+  - cosign v3.1.4 `verify-blob` (release.yml@refs/tags/v0.11.0, GitHub Actions issuer): Verified OK for all three;
+  - `vtopctl --version` = 0.11.0;
+  - #924, #923 and #927 are ancestors of the tag commit.
+  Details: `research/state-machine/v0110-repin-notes.md`.
+- `repin.sh --apply` (same digests) rewrote the seven `user-data*.sh` pins. `bash -n` and `--check-params` pass.
+- **No AWS call was made.** The admin login (`vtop-eval`) has expired, and the legs wait for the author's "go" and a
+  fresh `aws login`.
+  - D0 still applies: the study bucket, the lock bucket and the tamper policies were deleted at the D15 close-out on
+    2026-11-22, and must be recreated first.
+  - Local status: `research/experiments/REPIN-v0110-STATUS.md`.
+
+## 2026-11-23 — Re-pin to v0.11.1 (decision D18, C48): AWS set up again and every leg launched
+- — operator (C48) — v0.11.1 (published 07:37:11Z) supersedes v0.11.0 as the paper's build: tag object bf37ef1b →
+  commit **a7b4491e5b605551554c13a02978fd6319612b25** = v0.11.0 cc91bcd1 + #932 (88ee7186, 1 MiB writes for
+  uncompressed objects) + #933 (version bump). Verified in `.tmp/vtop-engine-v0.11.1-dl/`: SHA256SUMS 63a48b0e…be13,
+  6/6 OK; aarch64 gnu tarball e41d4e38…9b60 (the VM pin), darwin 6f4d1940…d3b7, x86_64 gnu b8521604…7c36; cosign
+  v3.1.4 verify-blob OK for all three (release.yml@refs/tags/v0.11.1). Notes: `research/state-machine/v0111-repin-notes.md`.
+  `repin.sh --set v0111 --apply` rewrote the seven `user-data*.sh` pins; `bash -n` and `--check-params` pass. The v0.11.0
+  AWS legs were never run.
+- D0 (root profile `vtop-eval`, 07:46Z): recreated the study bucket `vtop-eval-XXXXXXXXXXXX` (private, public access
+  blocked, tag project=vtop-eval, unversioned), the lock bucket `vtop-eval-lock-XXXXXXXXXXXX` (Object Lock, versioning,
+  no default retention, lifecycle `tamper/iam/lock-bucket-lifecycle.json`, public access blocked, tagged), the policies
+  `vtop-eval-tamper-ec2` + `vtop-eval-tamper-ec2-optional` (attached to role `vtop-eval-ec2`) and
+  `vtop-eval-tamper-operator` (attached to user `vtop-eval-operator`), same JSON as 2026-11-22. Read back: lock bucket
+  ObjectLockEnabled, versioning Enabled; study bucket unversioned. Created-resource list for the close-out:
+  `.tmp/v0111-aws/D0-created.txt`.
+- Inputs staged (operator): `cost/input/` SSH.tar.gz 4,596,666 B, BGL.zip 57,489,019 B, HDFS_v1.zip 186,645,559 B;
+  `smoke/input/SSH.tar.gz`. Pre-flight: t4g credits unlimited and no project=vtop-eval instance in the five regions.
+- **Quota change since the runbook:** us-east-1 Running On-Demand Standard vCPU quota is now **1,920** (other four
+  regions 8). The vtop-engine round's hosts (project=vtop-ci / vtop-bench: i-095052c054775e875 m6i.xlarge,
+  i-08a7a2b18ee9964d0 and i-064d3dfa2afb08b0e c6i.4xlarge, 36 vCPU) run in us-east-1 and were not touched. The SCALE
+  launcher's guard counts every running instance, so it ran with `VCPU_CAP=52` (36 foreign + this fleet's 16). As the
+  16-vCPU cap no longer binds, COST, TAMPER, HDFS re-check and PERF use1 were started at T0 next to SCALE instead of
+  after it (runbook D1 step 2), on separate hosts and S3 prefixes.
+- **Spend check before launching:** month to date USD 13.35 (Cost Explorer). Projected November worst case: 13.35 +
+  engine bench round at its failsafe caps 27.29 + #726 soak at its 84 h cap 18.76 + these legs (USD 3–4) ≈ USD 63–65,
+  under the USD 75 stop line and the USD 80 hard cap.
+- Launches (operator `vtop-op`, unchanged launchers and arguments; logs `.tmp/v0111-*.txt`):
+  - 07:49:09Z SCALE session `20261123T074858Z-scale`, 8 × t4g.large (us-east-1a, failsafe 130 min): i-0bbec527bd3fcdcf0
+    i-01f6039b61a80245e i-0eccc5d3ed2f243d8 i-0c4a330aa5a81eebb i-034c65b17e7f5df0b i-013aab59fe78d0246
+    i-08baefcd0537c2870 i-0c7831004000003f9.
+  - WAN (t4g.medium, MAX_MIN 170): eu-west-1 i-03de76bd4b8797cbb 07:49:04Z, ap-southeast-2 i-0e63d1b13f132a752 07:49:29Z,
+    sa-east-1 i-0de275e3cd32cbd68 07:49:47Z, ap-northeast-1 i-083503a3aaeff4a1a 07:50:09Z.
+  - PERF apse2 session `20261123T074943Z-apse2`: sink i-064c5933233863da0, broker i-0e4683214148dd05c (07:50:09Z). With
+    WAN apse2 that is 6 of the region's 8 vCPU; RunInstances accepted both.
+  - TAMPER i-0984271bb850a5b29 (t4g.small, 07:49:56Z, MAX_MIN 90); HDFS re-check i-06644037c778e9a0d (t4g.large,
+    07:50:25Z).
+  - PERF use1 session `20261123T075048Z-use1`: sink i-0482d581510ffd6c8, broker i-00532983fc83689ec (07:51:02Z).
+  - COST: RunInstances refused twice with InsufficientInstanceCapacity for t4g.medium (us-east-1a 07:50:4xZ, then
+    us-east-1c 07:51:0xZ; nothing launched; `.tmp/v0111-cost-refused-use1{a,c}.txt`). `run-ec2.sh` gained an optional
+    `AZ=<zone>` override (skill script; LESSONS: capacity can be missing per AZ). Launched in us-east-1d at 07:51:29Z:
+    i-08103b83185393821 (MAX_MIN 200).
+- **Launcher incident (no data affected).** Editing `run-ec2.sh` (the AZ override, 07:51Z) while six `run-ec2.sh`
+  processes were in their wait loops broke those processes when the loop ended (bash reads a script as it runs:
+  "line 76: unexpected EOF"). The VMs were unaffected (each uploads its own results and terminates). TAMPER, HDFS
+  re-check and WAN ×4 were waited for and downloaded with the same steps by a scratch helper (wait for terminated,
+  `aws s3 cp` of `<stage>/results/<run_id>/`, leftover check); COST was launched after the edit and was not affected.
+  LESSONS: never edit a launcher script while a copy of it runs.
+- Results (all exit 0, `data_objects_left` 0, `vtopctl-version.txt` = `vtopctl 0.11.1`, run.json commit a7b4491e):
+  - TAMPER `tamper/results/20261123T075008Z-i-0984271bb850a5b29`: 226 s (v0.10.4 242 s); 82 lock versions left under
+    governance retention (as before). 55/55 verdicts identical to the v0.10.4 AWS run; outcome labels differ only by
+    the analyzer's #882 expectation fix (MAC-SWAP). VER-SUSPEND-NEW/-RUNNING skipped on AWS as before.
+  - HDFS re-check `cost/results/20261123T075039Z-i-06644037c778e9a0d` (t4g.large): 848 s (v0.10.4 1,682 s), 30/30 pass.
+  - COST `cost/results/20261123T075141Z-i-08103b83185393821` (t4g.medium, us-east-1d): 1,408 s (v0.10.4 2,528 s), 90/90
+    pass.
+  - SCALE `scale/results/20261123T074858Z-scale`: all 8 hosts exit 0, 1,515–1,549 s (v0.10.4 2,632–2,691 s); 198
+    engine runs, 0 failed, 0 unsafe, 0 S3 retries or throttles.
+  - WAN (`wan/results/combined-v0111`, baseline = this COST run): eu-west-1 2,010 s, sa-east-1 2,304 s, ap-northeast-1
+    2,550 s, ap-southeast-2 2,954 s (v0.10.4 2,424 / 2,979 / 3,462 / 4,023 s); no failed runs.
+  - PERF apse2 session `20261123T074943Z-apse2`: broker and sink exit 0 at 10:00Z, 7,819 s (v0.10.4 9,317 s); 42/42
+    runs pass; leg analysis in `results/analysis`.
+- #927 on AWS TAMPER: not exercised, as locally. The tamper tool rewrites objects through the S3 API, so S3's own
+  checksum matches the altered bytes; the engine logs show the same 18 "VERIFIED batch failed storage re-check;
+  replaying" lines on v0.10.4 and v0.11.1 and no store-checksum failure on either.
+- PERF use1 session `20261123T075048Z-use1`: broker and sink exit 0 at 11:30Z, 13,127 s; 109/109 runs pass (v0.10.4:
+  108/109, the Vector oracle tie-break, re-judged). Leg analyses in each broker's `results/analysis`; combined:
+  `perf/results/combined-v0111`. No `perf/data/` prefix was kept (0 objects).
+- **#927 on the PERF storage-fault phase: not exercised.** The fault injector rewrites or deletes objects through the
+  S3 API, so no read-back can fail S3's own checksum. The 10 VTOP fault trials end exactly as on v0.10.4: unsafe 10/10
+  (damage lands after VTOP's verification: 10/10 on v0.11.1, 8/10 on v0.10.4), post-run `scrub` rc 1 in 10/10,
+  `audit-coverage --check-storage` rc 1 for lost / 0 for corrupt, ledgers 180 `source_committed` rows and no FAILED
+  row on both builds, and no verification-failure line in any PERF engine log on either build.
+- 11:35Z **D15 close-out** (root `vtop-eval`): `aws s3 sync --dryrun --size-only` reported 0 missing for cost, perf,
+  scale, tamper, wan and smoke; coordination files copied to `perf/coord-s3/` (4) and `scale/coord-s3/` (368,
+  git-ignored); no open multipart upload. Deleted exactly what D0 created: every object in `vtop-eval-XXXXXXXXXXXX` and
+  the bucket; the 82 object versions in `vtop-eval-lock-XXXXXXXXXXXX` (governance retention bypassed) and the bucket;
+  policies `vtop-eval-tamper-ec2`, `vtop-eval-tamper-ec2-optional` (detached from role `vtop-eval-ec2`) and
+  `vtop-eval-tamper-operator` (detached from user `vtop-eval-operator`). Read back: the role keeps only its inline
+  `vtop-eval-s3`, the user has no attached policy, no `vtop-eval*` customer policy or bucket is left.
+- Sweep (us-east-1, eu-west-1, ap-southeast-2, sa-east-1, ap-northeast-1): no project=vtop-eval instance, volume,
+  snapshot or Elastic IP; no unattached volume. Kept: user `vtop-eval-operator`, role/instance profile `vtop-eval-ec2`,
+  the budget. Not ours, untouched: the vtop-engine round (i-095052c054775e875, i-08a7a2b18ee9964d0, i-064d3dfa2afb08b0e;
+  project=vtop-ci / vtop-bench) and its `vtop-ci-*` / `vtop-bench-*` buckets; SageMaker/DeepRacer leftovers.
+- Cost: Cost Explorer still read USD 13.35 for November at 09:15Z (it lags about a day); re-read it tomorrow for this
+  campaign's figure.

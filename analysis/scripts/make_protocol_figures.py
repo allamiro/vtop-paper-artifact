@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate protocol/model figures from VTOP source rules and experiment data, and package figures and tables.
 
-  make_protocol_figures.py [--set v070|v0102|v0104]
+  make_protocol_figures.py [--set v070|v0102|v0104|v0110|v0111]
 
 --set v070 (default): as before. The diagram encodes only v0.7.0 behavior documented in research/state-machine;
   the model-boundary chart reads the actual model-sweep results; RQ figures and tables are copied from
@@ -158,7 +158,7 @@ def package_existing():
 
 def package_v0102(set_dir="v0102"):
     """v0.10.x data figures and tables under the manuscript names they would replace (candidates for the author).
-    set_dir: v0102, or v0104 (decision D16; same mapping)."""
+    set_dir: v0102, v0104 (decision D16), v0110 or v0111 (D18); same mapping."""
     src = RESEARCH / "analysis" / set_dir
     fig_out, tab_out = src / "package/figures", src / "package/tables"
     fig_out.mkdir(parents=True, exist_ok=True)
@@ -184,9 +184,9 @@ def package_v0102(set_dir="v0102"):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["v070", "v0102", "v0104"], default="v070")
+    ap.add_argument("--set", choices=["v070", "v0102", "v0104", "v0110", "v0111"], default="v070")
     chosen = ap.parse_args().set
-    if chosen in ("v0102", "v0104"):
+    if chosen in ("v0102", "v0104", "v0110", "v0111"):
         f, t = package_v0102(chosen)
         print(f"Packaged {chosen} figures in {f} and tables in {t} (paper/ untouched)")
     else:

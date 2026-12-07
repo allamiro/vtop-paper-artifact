@@ -1,0 +1,97 @@
+{
+ "next_seq": 99999,
+ "rotations": [
+  {
+   "k": 1,
+   "style": "rename",
+   "file": "app.log.1",
+   "at": 1795470869.12457,
+   "next_seq": 10434
+  },
+  {
+   "k": 2,
+   "style": "rename",
+   "file": "app.log.2",
+   "at": 1795470869.168262,
+   "next_seq": 20868
+  },
+  {
+   "k": 3,
+   "style": "rename",
+   "file": "app.log.3",
+   "at": 1795470869.212213,
+   "next_seq": 31302
+  },
+  {
+   "k": 4,
+   "style": "rename",
+   "file": "app.log.4",
+   "at": 1795471008.0767303,
+   "next_seq": 33333
+  },
+  {
+   "k": 5,
+   "style": "rename",
+   "file": "app.log.5",
+   "at": 1795471008.1213708,
+   "next_seq": 43767
+  },
+  {
+   "k": 6,
+   "style": "rename",
+   "file": "app.log.6",
+   "at": 1795471008.1641502,
+   "next_seq": 54201
+  },
+  {
+   "k": 7,
+   "style": "rename",
+   "file": "app.log.7",
+   "at": 1795471008.2067835,
+   "next_seq": 64635
+  },
+  {
+   "k": 8,
+   "style": "rename",
+   "file": "app.log.8",
+   "at": 1795471008.3040621,
+   "next_seq": 66666
+  },
+  {
+   "k": 9,
+   "style": "rename",
+   "file": "app.log.9",
+   "at": 1795471008.348561,
+   "next_seq": 77100
+  },
+  {
+   "k": 10,
+   "style": "rename",
+   "file": "app.log.10",
+   "at": 1795471008.3906517,
+   "next_seq": 87534
+  },
+  {
+   "k": 11,
+   "style": "rename",
+   "file": "app.log.11",
+   "at": 1795471008.4321773,
+   "next_seq": 97968
+  }
+ ],
+ "files": [
+  "app.log",
+  "app.log.1",
+  "app.log.10",
+  "app.log.11",
+  "app.log.2",
+  "app.log.3",
+  "app.log.4",
+  "app.log.5",
+  "app.log.6",
+  "app.log.7",
+  "app.log.8",
+  "app.log.9"
+ ],
+ "live_running": false
+}

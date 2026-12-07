@@ -37,6 +37,8 @@ VPC=$(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[
 AZS=$(aws ec2 describe-instance-type-offerings --location-type availability-zone \
   --filters Name=instance-type,Values="$TYPE" --query 'InstanceTypeOfferings[].Location' --output text | tr '\t' ',')
 [ -n "$AZS" ] || { echo "$TYPE is not offered in any AZ of $AWS_REGION" >&2; exit 1; }
+# AZ=<zone> pins the launch to one AZ, e.g. after InsufficientInstanceCapacity in the first one (C48, 2026-11-23)
+if [ -n "${AZ:-}" ]; then case ",$AZS," in *",$AZ,"*) AZS=$AZ ;; *) echo "$TYPE is not offered in $AZ" >&2; exit 1 ;; esac; fi
 SUBNET=$(aws ec2 describe-subnets --filters Name=vpc-id,Values="$VPC" Name=default-for-az,Values=true \
   Name=availability-zone,Values="$AZS" --query 'sort_by(Subnets,&AvailabilityZone)[0].SubnetId' --output text)
 [ -n "$SUBNET" ] && [ "$SUBNET" != None ] || { echo "no default subnet in $AZS ($AWS_REGION)" >&2; exit 1; }

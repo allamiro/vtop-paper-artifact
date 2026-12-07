@@ -1,0 +1,274 @@
+== vtopctl vtopctl 0.11.0 (cc91bcd, release archive, SHA256SUMS + cosign checked) Mon Nov 23 06:06:26 CET 2026
+-- order: correctness first, timing last (RQ3 waits for a quiet host)
+== group A done Mon Nov 23 06:18:31 CET 2026 (experiments/campaign-v0110-groupA.txt)
+== group B done Mon Nov 23 06:18:33 CET 2026 (experiments/campaign-v0110-groupB.txt)
+== RQ3 throughput, variants Mon Nov 23 06:18:33 CET 2026
+-- host load before timing step: { 2.31 4.93 5.01 } at Mon Nov 23 06:19:33 CET 2026
+[1/150] ssh   sha256-nocomp    r8    205.4 MiB/s cpu=0.5s rss=133.2MiB drained=True
+[2/150] hdfs  sha256           r0    478.9 MiB/s cpu=5.1s rss=260.6MiB drained=True
+[3/150] hdfs  sha256-nocomp    r6    261.6 MiB/s cpu=23.2s rss=323.8MiB drained=True
+[4/150] ssh   blake3           r9    274.0 MiB/s cpu=0.3s rss=112.5MiB drained=True
+[5/150] ssh   sha256+mac       r2    264.2 MiB/s cpu=0.2s rss=127.6MiB drained=True
+[6/150] bgl   sha256+mac       r0    494.4 MiB/s cpu=2.4s rss=338.2MiB drained=True
+[7/150] bgl   sha256-nocomp    r7    270.1 MiB/s cpu=10.3s rss=414.6MiB drained=True
+[8/150] bgl   sha256+mac       r9    492.3 MiB/s cpu=2.3s rss=349.3MiB drained=True
+[9/150] bgl   sha256-nocomp    r2    258.9 MiB/s cpu=10.4s rss=406.5MiB drained=True
+[10/150] hdfs  blake3           r0    489.4 MiB/s cpu=5.1s rss=266.6MiB drained=True
+[11/150] hdfs  sha256-nocomp    r5    274.4 MiB/s cpu=22.6s rss=319.0MiB drained=True
+[12/150] bgl   sha256           r1    495.5 MiB/s cpu=2.3s rss=346.1MiB drained=True
+[13/150] ssh   sha256-nocomp    r7    197.9 MiB/s cpu=0.5s rss=131.1MiB drained=True
+[14/150] ssh   blake3           r3    250.6 MiB/s cpu=0.3s rss=128.6MiB drained=True
+[15/150] bgl   sha256           r0    453.4 MiB/s cpu=2.5s rss=319.9MiB drained=True
+[16/150] bgl   sha256+mac       r8    483.1 MiB/s cpu=2.3s rss=345.2MiB drained=True
+[17/150] hdfs  sha256-nocomp    r9    266.2 MiB/s cpu=23.2s rss=327.8MiB drained=True
+[18/150] bgl   size-only        r8    522.7 MiB/s cpu=2.2s rss=295.1MiB drained=True
+[19/150] bgl   blake3           r7    483.0 MiB/s cpu=2.4s rss=325.2MiB drained=True
+[20/150] bgl   sha256-nocomp    r8    272.3 MiB/s cpu=10.1s rss=418.7MiB drained=True
+[21/150] ssh   size-only        r0    276.2 MiB/s cpu=0.2s rss=126.3MiB drained=True
+[22/150] bgl   blake3           r5    479.9 MiB/s cpu=2.4s rss=344.0MiB drained=True
+[23/150] ssh   size-only        r2    271.1 MiB/s cpu=0.2s rss=126.5MiB drained=True
+[24/150] bgl   sha256-nocomp    r3    282.6 MiB/s cpu=9.6s rss=410.4MiB drained=True
+[25/150] hdfs  sha256           r4    517.7 MiB/s cpu=5.0s rss=275.8MiB drained=True
+[26/150] bgl   size-only        r3    470.1 MiB/s cpu=2.3s rss=303.8MiB drained=True
+[27/150] hdfs  sha256-nocomp    r3    271.2 MiB/s cpu=23.0s rss=319.4MiB drained=True
+[28/150] bgl   sha256+mac       r2    458.8 MiB/s cpu=2.4s rss=304.8MiB drained=True
+[29/150] ssh   blake3           r2    218.8 MiB/s cpu=0.3s rss=130.1MiB drained=True
+[30/150] hdfs  blake3           r5    515.6 MiB/s cpu=5.0s rss=273.4MiB drained=True
+[31/150] hdfs  sha256-nocomp    r1    273.3 MiB/s cpu=22.2s rss=319.6MiB drained=True
+[32/150] bgl   size-only        r4    569.8 MiB/s cpu=2.1s rss=304.1MiB drained=True
+[33/150] bgl   size-only        r2    517.6 MiB/s cpu=2.2s rss=278.6MiB drained=True
+[34/150] ssh   size-only        r8    286.5 MiB/s cpu=0.2s rss=126.4MiB drained=True
+[35/150] bgl   sha256           r4    493.7 MiB/s cpu=2.3s rss=350.3MiB drained=True
+[36/150] hdfs  sha256+mac       r4    486.9 MiB/s cpu=5.1s rss=266.2MiB drained=True
+[37/150] bgl   sha256+mac       r5    496.8 MiB/s cpu=2.3s rss=359.0MiB drained=True
+[38/150] hdfs  size-only        r1    585.8 MiB/s cpu=4.3s rss=205.8MiB drained=True
+[39/150] hdfs  sha256           r8    506.6 MiB/s cpu=5.0s rss=267.2MiB drained=True
+[40/150] ssh   blake3           r4    234.6 MiB/s cpu=0.2s rss=128.5MiB drained=True
+[41/150] bgl   size-only        r0    549.2 MiB/s cpu=2.1s rss=285.6MiB drained=True
+[42/150] hdfs  blake3           r1    522.9 MiB/s cpu=5.2s rss=277.6MiB drained=True
+[43/150] bgl   sha256           r3    510.7 MiB/s cpu=2.4s rss=359.4MiB drained=True
+[44/150] bgl   blake3           r2    437.5 MiB/s cpu=2.5s rss=309.7MiB drained=True
+[45/150] bgl   blake3           r4    486.1 MiB/s cpu=2.4s rss=353.3MiB drained=True
+[46/150] hdfs  blake3           r2    501.6 MiB/s cpu=5.2s rss=267.9MiB drained=True
+[47/150] bgl   blake3           r8    492.6 MiB/s cpu=2.4s rss=354.1MiB drained=True
+[48/150] hdfs  sha256+mac       r5    520.2 MiB/s cpu=5.0s rss=272.0MiB drained=True
+[49/150] ssh   sha256+mac       r7    247.4 MiB/s cpu=0.2s rss=128.7MiB drained=True
+[50/150] hdfs  size-only        r5    603.6 MiB/s cpu=4.4s rss=205.5MiB drained=True
+[51/150] ssh   blake3           r5    246.9 MiB/s cpu=0.2s rss=128.7MiB drained=True
+[52/150] bgl   size-only        r1    551.1 MiB/s cpu=2.1s rss=301.1MiB drained=True
+[53/150] ssh   sha256-nocomp    r2    198.5 MiB/s cpu=0.5s rss=133.2MiB drained=True
+[54/150] bgl   blake3           r6    490.9 MiB/s cpu=2.4s rss=354.9MiB drained=True
+[55/150] ssh   sha256           r4    251.0 MiB/s cpu=0.2s rss=128.8MiB drained=True
+[56/150] hdfs  size-only        r6    533.1 MiB/s cpu=4.5s rss=214.2MiB drained=True
+[57/150] ssh   sha256           r5    235.5 MiB/s cpu=0.3s rss=128.6MiB drained=True
+[58/150] hdfs  size-only        r3    567.0 MiB/s cpu=4.4s rss=214.8MiB drained=True
+[59/150] hdfs  sha256-nocomp    r7    277.4 MiB/s cpu=21.6s rss=314.6MiB drained=True
+[60/150] ssh   sha256-nocomp    r3    201.3 MiB/s cpu=0.5s rss=131.1MiB drained=True
+[61/150] ssh   size-only        r9    276.2 MiB/s cpu=0.2s rss=126.5MiB drained=True
+[62/150] hdfs  sha256           r6    517.8 MiB/s cpu=5.0s rss=274.0MiB drained=True
+[63/150] bgl   sha256+mac       r4    501.1 MiB/s cpu=2.4s rss=365.0MiB drained=True
+[64/150] ssh   sha256           r7    249.1 MiB/s cpu=0.2s rss=128.5MiB drained=True
+[65/150] hdfs  sha256+mac       r1    513.3 MiB/s cpu=5.1s rss=277.5MiB drained=True
+[66/150] hdfs  sha256           r9    525.4 MiB/s cpu=5.0s rss=284.0MiB drained=True
+[67/150] hdfs  size-only        r9    533.2 MiB/s cpu=4.5s rss=197.1MiB drained=True
+[68/150] hdfs  sha256+mac       r0    495.4 MiB/s cpu=5.2s rss=242.1MiB drained=True
+[69/150] bgl   sha256+mac       r6    481.0 MiB/s cpu=2.4s rss=340.8MiB drained=True
+[70/150] ssh   sha256           r0    244.7 MiB/s cpu=0.3s rss=121.6MiB drained=True
+[71/150] hdfs  sha256+mac       r7    517.7 MiB/s cpu=5.1s rss=291.4MiB drained=True
+[72/150] ssh   sha256           r1    265.5 MiB/s cpu=0.2s rss=128.6MiB drained=True
+[73/150] bgl   sha256           r6    482.5 MiB/s cpu=2.4s rss=341.7MiB drained=True
+[74/150] ssh   size-only        r4    276.0 MiB/s cpu=0.2s rss=126.7MiB drained=True
+[75/150] bgl   size-only        r7    550.9 MiB/s cpu=2.0s rss=282.1MiB drained=True
+[76/150] ssh   size-only        r1    235.3 MiB/s cpu=0.3s rss=126.6MiB drained=True
+[77/150] hdfs  blake3           r3    516.5 MiB/s cpu=5.0s rss=271.4MiB drained=True
+[78/150] hdfs  sha256           r5    506.6 MiB/s cpu=5.1s rss=267.7MiB drained=True
+[79/150] ssh   sha256+mac       r1    255.3 MiB/s cpu=0.2s rss=128.6MiB drained=True
+[80/150] ssh   size-only        r5    268.7 MiB/s cpu=0.2s rss=126.5MiB drained=True
+[81/150] hdfs  sha256+mac       r2    506.7 MiB/s cpu=5.2s rss=270.8MiB drained=True
+[82/150] hdfs  sha256           r1    503.7 MiB/s cpu=5.0s rss=271.3MiB drained=True
+[83/150] ssh   sha256-nocomp    r0    203.5 MiB/s cpu=0.5s rss=130.1MiB drained=True
+[84/150] hdfs  sha256+mac       r3    488.5 MiB/s cpu=5.1s rss=263.6MiB drained=True
+[85/150] ssh   sha256           r2    233.4 MiB/s cpu=0.3s rss=129.5MiB drained=True
+[86/150] bgl   sha256+mac       r7    476.1 MiB/s cpu=2.4s rss=347.1MiB drained=True
+[87/150] ssh   sha256+mac       r6    245.2 MiB/s cpu=0.2s rss=128.6MiB drained=True
+[88/150] bgl   size-only        r5    496.6 MiB/s cpu=2.2s rss=262.1MiB drained=True
+[89/150] hdfs  blake3           r8    502.8 MiB/s cpu=5.0s rss=258.2MiB drained=True
+[90/150] hdfs  size-only        r4    515.8 MiB/s cpu=4.5s rss=211.7MiB drained=True
+[91/150] hdfs  size-only        r2    584.7 MiB/s cpu=4.3s rss=212.4MiB drained=True
+[92/150] ssh   blake3           r7    249.2 MiB/s cpu=0.3s rss=128.7MiB drained=True
+[93/150] ssh   sha256+mac       r8    239.3 MiB/s cpu=0.2s rss=127.7MiB drained=True
+[94/150] bgl   blake3           r3    487.6 MiB/s cpu=2.3s rss=346.4MiB drained=True
+[95/150] hdfs  sha256           r7    504.7 MiB/s cpu=5.0s rss=263.3MiB drained=True
+[96/150] ssh   blake3           r8    256.1 MiB/s cpu=0.2s rss=128.7MiB drained=True
+[97/150] ssh   sha256-nocomp    r5    199.6 MiB/s cpu=0.5s rss=132.4MiB drained=True
+[98/150] ssh   sha256+mac       r4    248.4 MiB/s cpu=0.2s rss=129.2MiB drained=True
+[99/150] hdfs  sha256+mac       r8    504.1 MiB/s cpu=5.1s rss=263.2MiB drained=True
+[100/150] ssh   sha256           r3    249.4 MiB/s cpu=0.2s rss=127.8MiB drained=True
+[101/150] ssh   blake3           r6    255.9 MiB/s cpu=0.2s rss=127.5MiB drained=True
+[102/150] bgl   sha256-nocomp    r9    265.5 MiB/s cpu=10.2s rss=410.1MiB drained=True
+[103/150] bgl   size-only        r9    471.0 MiB/s cpu=2.2s rss=285.4MiB drained=True
+[104/150] hdfs  blake3           r7    512.9 MiB/s cpu=5.0s rss=280.8MiB drained=True
+[105/150] bgl   sha256           r5    498.0 MiB/s cpu=2.4s rss=351.9MiB drained=True
+[106/150] bgl   sha256           r9    500.4 MiB/s cpu=2.4s rss=355.2MiB drained=True
+[107/150] bgl   blake3           r9    473.2 MiB/s cpu=2.4s rss=345.3MiB drained=True
+[108/150] ssh   size-only        r7    264.8 MiB/s cpu=0.2s rss=126.6MiB drained=True
+[109/150] ssh   blake3           r1    246.1 MiB/s cpu=0.2s rss=128.8MiB drained=True
+[110/150] hdfs  blake3           r6    507.9 MiB/s cpu=5.0s rss=276.4MiB drained=True
+[111/150] bgl   blake3           r0    501.4 MiB/s cpu=2.3s rss=346.5MiB drained=True
+[112/150] ssh   sha256+mac       r0    229.6 MiB/s cpu=0.3s rss=104.2MiB drained=True
+[113/150] hdfs  sha256-nocomp    r0    274.0 MiB/s cpu=22.4s rss=318.9MiB drained=True
+[114/150] ssh   sha256-nocomp    r9    253.1 MiB/s cpu=0.4s rss=129.9MiB drained=True
+[115/150] bgl   sha256-nocomp    r6    281.3 MiB/s cpu=9.7s rss=409.9MiB drained=True
+[116/150] bgl   sha256-nocomp    r1    277.5 MiB/s cpu=10.0s rss=421.4MiB drained=True
+[117/150] ssh   size-only        r3    287.9 MiB/s cpu=0.2s rss=126.4MiB drained=True
+[118/150] ssh   blake3           r0    186.5 MiB/s cpu=0.3s rss=130.7MiB drained=True
+[119/150] ssh   sha256           r6    257.1 MiB/s cpu=0.2s rss=131.3MiB drained=True
+[120/150] bgl   blake3           r1    486.3 MiB/s cpu=2.3s rss=346.1MiB drained=True
+[121/150] hdfs  blake3           r9    484.1 MiB/s cpu=5.1s rss=256.8MiB drained=True
+[122/150] hdfs  size-only        r8    596.0 MiB/s cpu=4.3s rss=214.0MiB drained=True
+[123/150] ssh   sha256           r9    251.2 MiB/s cpu=0.2s rss=128.5MiB drained=True
+[124/150] ssh   sha256           r8    270.3 MiB/s cpu=0.3s rss=113.7MiB drained=True
+[125/150] bgl   sha256-nocomp    r4    275.8 MiB/s cpu=10.2s rss=413.1MiB drained=True
+[126/150] ssh   sha256+mac       r3    256.0 MiB/s cpu=0.2s rss=128.5MiB drained=True
+[127/150] ssh   size-only        r6    256.5 MiB/s cpu=0.2s rss=126.5MiB drained=True
+[128/150] ssh   sha256-nocomp    r1    244.4 MiB/s cpu=0.4s rss=130.9MiB drained=True
+[129/150] ssh   sha256+mac       r9    253.7 MiB/s cpu=0.2s rss=128.7MiB drained=True
+[130/150] bgl   sha256           r2    489.1 MiB/s cpu=2.4s rss=358.4MiB drained=True
+[131/150] hdfs  size-only        r7    529.0 MiB/s cpu=4.6s rss=210.8MiB drained=True
+[132/150] hdfs  sha256-nocomp    r8    273.2 MiB/s cpu=22.6s rss=320.6MiB drained=True
+[133/150] bgl   sha256           r7    482.6 MiB/s cpu=2.3s rss=348.3MiB drained=True
+[134/150] hdfs  sha256           r2    516.7 MiB/s cpu=5.0s rss=280.9MiB drained=True
+[135/150] hdfs  blake3           r4    467.8 MiB/s cpu=5.2s rss=260.2MiB drained=True
+[136/150] bgl   sha256-nocomp    r0    273.2 MiB/s cpu=10.1s rss=422.6MiB drained=True
+[137/150] ssh   sha256+mac       r5    250.6 MiB/s cpu=0.2s rss=128.5MiB drained=True
+[138/150] hdfs  sha256+mac       r9    490.2 MiB/s cpu=5.1s rss=253.7MiB drained=True
+[139/150] hdfs  sha256           r3    502.7 MiB/s cpu=4.9s rss=260.3MiB drained=True
+[140/150] hdfs  sha256+mac       r6    492.4 MiB/s cpu=5.2s rss=268.1MiB drained=True
+[141/150] hdfs  sha256-nocomp    r2    272.9 MiB/s cpu=22.5s rss=321.1MiB drained=True
+[142/150] bgl   sha256           r8    502.3 MiB/s cpu=2.4s rss=351.5MiB drained=True
+[143/150] bgl   sha256+mac       r3    470.5 MiB/s cpu=2.4s rss=348.3MiB drained=True
+[144/150] ssh   sha256-nocomp    r6    245.2 MiB/s cpu=0.4s rss=129.7MiB drained=True
+[145/150] bgl   sha256+mac       r1    450.4 MiB/s cpu=2.5s rss=308.1MiB drained=True
+[146/150] bgl   sha256-nocomp    r5    279.5 MiB/s cpu=9.9s rss=422.8MiB drained=True
+[147/150] hdfs  size-only        r0    601.1 MiB/s cpu=4.3s rss=206.0MiB drained=True
+[148/150] hdfs  sha256-nocomp    r4    267.5 MiB/s cpu=22.9s rss=319.9MiB drained=True
+[149/150] ssh   sha256-nocomp    r4    238.7 MiB/s cpu=0.4s rss=129.6MiB drained=True
+[150/150] bgl   size-only        r6    566.8 MiB/s cpu=2.1s rss=296.7MiB drained=True
+== RQ3 throughput, batch sweep Mon Nov 23 06:29:09 CET 2026
+-- host load before timing step: { 3.95 4.67 4.80 } at Mon Nov 23 06:30:09 CET 2026
+[1/40] bgl   sha256-batch64   r2    615.9 MiB/s cpu=2.0s rss=612.9MiB drained=True
+[2/40] bgl   sha256-batch4    r2    170.4 MiB/s cpu=3.9s rss=205.8MiB drained=True
+[3/40] hdfs  sha256-batch16   r2    486.0 MiB/s cpu=5.1s rss=256.9MiB drained=True
+[4/40] hdfs  sha256-batch4    r3    173.0 MiB/s cpu=8.1s rss=150.4MiB drained=True
+[5/40] hdfs  sha256-batch4    r4    174.4 MiB/s cpu=8.1s rss=152.6MiB drained=True
+[6/40] bgl   sha256-batch4    r1    171.1 MiB/s cpu=3.7s rss=205.5MiB drained=True
+[7/40] hdfs  sha256-batch1    r0     46.9 MiB/s cpu=14.3s rss=65.0MiB drained=True
+[8/40] hdfs  sha256-batch4    r1    195.8 MiB/s cpu=7.4s rss=151.3MiB drained=True
+[9/40] hdfs  sha256-batch16   r4    508.1 MiB/s cpu=5.2s rss=271.3MiB drained=True
+[10/40] bgl   sha256-batch1    r2     49.8 MiB/s cpu=6.6s rss=96.5MiB drained=True
+[11/40] hdfs  sha256-batch16   r3    506.1 MiB/s cpu=5.2s rss=270.3MiB drained=True
+[12/40] bgl   sha256-batch64   r3    647.5 MiB/s cpu=2.0s rss=609.1MiB drained=True
+[13/40] bgl   sha256-batch4    r3    170.8 MiB/s cpu=4.0s rss=206.6MiB drained=True
+[14/40] hdfs  sha256-batch16   r0    502.8 MiB/s cpu=5.1s rss=269.8MiB drained=True
+[15/40] bgl   sha256-batch16   r0    437.7 MiB/s cpu=2.5s rss=309.8MiB drained=True
+[16/40] hdfs  sha256-batch1    r4     46.8 MiB/s cpu=15.3s rss=65.9MiB drained=True
+[17/40] bgl   sha256-batch1    r4     46.4 MiB/s cpu=7.1s rss=92.9MiB drained=True
+[18/40] bgl   sha256-batch4    r0    184.2 MiB/s cpu=3.7s rss=205.2MiB drained=True
+[19/40] hdfs  sha256-batch4    r2    176.6 MiB/s cpu=8.1s rss=149.1MiB drained=True
+[20/40] hdfs  sha256-batch64   r1    637.7 MiB/s cpu=4.4s rss=777.6MiB drained=True
+[21/40] bgl   sha256-batch64   r1    642.1 MiB/s cpu=2.0s rss=626.4MiB drained=True
+[22/40] bgl   sha256-batch1    r3     46.4 MiB/s cpu=7.2s rss=93.8MiB drained=True
+[23/40] hdfs  sha256-batch16   r1    490.2 MiB/s cpu=5.3s rss=280.1MiB drained=True
+[24/40] bgl   sha256-batch64   r0    632.7 MiB/s cpu=2.0s rss=586.0MiB drained=True
+[25/40] hdfs  sha256-batch4    r0    174.2 MiB/s cpu=8.0s rss=145.4MiB drained=True
+[26/40] hdfs  sha256-batch64   r4    619.3 MiB/s cpu=4.4s rss=641.0MiB drained=True
+[27/40] bgl   sha256-batch16   r1    477.7 MiB/s cpu=2.4s rss=346.6MiB drained=True
+[28/40] hdfs  sha256-batch1    r3     46.4 MiB/s cpu=15.4s rss=66.5MiB drained=True
+[29/40] bgl   sha256-batch1    r0     46.3 MiB/s cpu=7.1s rss=92.6MiB drained=True
+[30/40] hdfs  sha256-batch64   r3    709.2 MiB/s cpu=4.2s rss=651.2MiB drained=True
+[31/40] hdfs  sha256-batch64   r2    577.0 MiB/s cpu=4.4s rss=720.5MiB drained=True
+[32/40] hdfs  sha256-batch1    r2     46.4 MiB/s cpu=15.4s rss=67.5MiB drained=True
+[33/40] hdfs  sha256-batch64   r0    682.1 MiB/s cpu=4.2s rss=816.7MiB drained=True
+[34/40] bgl   sha256-batch64   r4    559.3 MiB/s cpu=2.1s rss=542.4MiB drained=True
+[35/40] hdfs  sha256-batch1    r1     46.6 MiB/s cpu=15.3s rss=65.1MiB drained=True
+[36/40] bgl   sha256-batch16   r3    461.5 MiB/s cpu=2.5s rss=309.5MiB drained=True
+[37/40] bgl   sha256-batch16   r2    436.1 MiB/s cpu=2.5s rss=329.4MiB drained=True
+[38/40] bgl   sha256-batch16   r4    475.0 MiB/s cpu=2.4s rss=358.6MiB drained=True
+[39/40] bgl   sha256-batch1    r1     46.9 MiB/s cpu=6.7s rss=95.9MiB drained=True
+[40/40] bgl   sha256-batch4    r4    175.3 MiB/s cpu=3.7s rss=201.1MiB drained=True
+== RQ3 per-stage cost Mon Nov 23 06:37:15 CET 2026
+-- host load before timing step: { 2.82 4.33 4.64 } at Mon Nov 23 06:38:15 CET 2026
+[1/72] linux sha256-nocomp      rep0     34.4 MiB/s  batches=1  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[2/72] hdfs  size-only          rep1    223.5 MiB/s  batches=95  oracle=None
+[3/72] bgl   sha256-batch4      rep1     94.4 MiB/s  batches=178  oracle=None
+[4/72] ssh   sha256+mac         rep2    209.5 MiB/s  batches=5  oracle=None
+[5/72] bgl   sha256-batch16     rep2    212.3 MiB/s  batches=45  oracle=None
+[6/72] bgl   sha256-nocomp      rep0    209.1 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[7/72] ssh   size-only          rep0    214.3 MiB/s  batches=5  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[8/72] bgl   sha256-batch16     rep0    214.2 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[9/72] linux sha256             rep1     55.2 MiB/s  batches=1  oracle=None
+[10/72] ssh   blake3             rep0    202.4 MiB/s  batches=5  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[11/72] hdfs  blake3             rep0    207.8 MiB/s  batches=95  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[12/72] linux size-only          rep1     49.9 MiB/s  batches=1  oracle=None
+[13/72] bgl   sha256-batch16     rep1    216.5 MiB/s  batches=45  oracle=None
+[14/72] bgl   blake3             rep2    204.7 MiB/s  batches=45  oracle=None
+[15/72] bgl   sha256             rep2    199.0 MiB/s  batches=45  oracle=None
+[16/72] ssh   blake3             rep2    215.2 MiB/s  batches=5  oracle=None
+[17/72] bgl   blake3             rep0    209.1 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[18/72] hdfs  sha256-nocomp      rep1    196.1 MiB/s  batches=95  oracle=None
+[19/72] hdfs  sha256-nocomp      rep0    198.2 MiB/s  batches=95  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[20/72] linux sha256             rep0     50.6 MiB/s  batches=1  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[21/72] bgl   sha256-batch64     rep2    308.6 MiB/s  batches=12  oracle=None
+[22/72] hdfs  sha256+mac         rep1    207.3 MiB/s  batches=95  oracle=None
+[23/72] ssh   sha256-nocomp      rep0    177.1 MiB/s  batches=5  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[24/72] bgl   sha256-batch4      rep0     91.6 MiB/s  batches=178  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[25/72] hdfs  blake3             rep2    216.5 MiB/s  batches=95  oracle=None
+[26/72] ssh   sha256             rep2    206.3 MiB/s  batches=5  oracle=None
+[27/72] linux size-only          rep0     50.5 MiB/s  batches=1  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[28/72] linux sha256             rep2     55.4 MiB/s  batches=1  oracle=None
+[29/72] hdfs  sha256             rep0    213.2 MiB/s  batches=95  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[30/72] hdfs  sha256+mac         rep0    213.1 MiB/s  batches=95  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[31/72] hdfs  size-only          rep0    229.1 MiB/s  batches=95  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[32/72] ssh   sha256             rep0    165.9 MiB/s  batches=5  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[33/72] ssh   sha256+mac         rep0    191.0 MiB/s  batches=5  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[34/72] hdfs  blake3             rep1    212.1 MiB/s  batches=95  oracle=None
+[35/72] linux blake3             rep2     44.0 MiB/s  batches=1  oracle=None
+[36/72] linux blake3             rep0     50.3 MiB/s  batches=1  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[37/72] bgl   sha256             rep0    204.1 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[38/72] ssh   blake3             rep1    202.5 MiB/s  batches=5  oracle=None
+[39/72] bgl   sha256+mac         rep0    219.9 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[40/72] linux blake3             rep1     50.3 MiB/s  batches=1  oracle=None
+[41/72] ssh   sha256             rep1    214.1 MiB/s  batches=5  oracle=None
+[42/72] hdfs  sha256+mac         rep2    205.5 MiB/s  batches=95  oracle=None
+[43/72] linux sha256+mac         rep1     50.5 MiB/s  batches=1  oracle=None
+[44/72] linux sha256+mac         rep0     51.4 MiB/s  batches=1  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[45/72] linux sha256-nocomp      rep1     51.5 MiB/s  batches=1  oracle=None
+[46/72] hdfs  sha256-nocomp      rep2    200.0 MiB/s  batches=95  oracle=None
+[47/72] bgl   sha256             rep1    209.9 MiB/s  batches=45  oracle=None
+[48/72] bgl   sha256-nocomp      rep1    199.5 MiB/s  batches=45  oracle=None
+[49/72] bgl   size-only          rep0    223.3 MiB/s  batches=45  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[50/72] linux sha256+mac         rep2     48.8 MiB/s  batches=1  oracle=None
+[51/72] linux sha256-nocomp      rep2     55.7 MiB/s  batches=1  oracle=None
+[52/72] hdfs  size-only          rep2    233.4 MiB/s  batches=95  oracle=None
+[53/72] bgl   sha256-batch64     rep0    299.3 MiB/s  batches=12  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[54/72] hdfs  sha256             rep1    215.6 MiB/s  batches=95  oracle=None
+[55/72] ssh   sha256-nocomp      rep1    201.3 MiB/s  batches=5  oracle=None
+[56/72] bgl   size-only          rep1    220.5 MiB/s  batches=45  oracle=None
+[57/72] bgl   sha256-nocomp      rep2    199.3 MiB/s  batches=45  oracle=None
+[58/72] bgl   sha256-batch64     rep1    302.2 MiB/s  batches=12  oracle=None
+[59/72] linux size-only          rep2     44.1 MiB/s  batches=1  oracle=None
+[60/72] bgl   sha256-batch1      rep1     28.1 MiB/s  batches=709  oracle=None
+[61/72] ssh   sha256+mac         rep1    199.9 MiB/s  batches=5  oracle=None
+[62/72] bgl   sha256-batch1      rep2     27.3 MiB/s  batches=709  oracle=None
+[63/72] bgl   blake3             rep1    187.7 MiB/s  batches=45  oracle=None
+[64/72] bgl   sha256-batch4      rep2     84.1 MiB/s  batches=178  oracle=None
+[65/72] ssh   sha256-nocomp      rep2    150.9 MiB/s  batches=5  oracle=None
+[66/72] bgl   sha256+mac         rep2    210.0 MiB/s  batches=45  oracle=None
+[67/72] ssh   size-only          rep2    227.2 MiB/s  batches=5  oracle=None
+[68/72] bgl   sha256+mac         rep1    215.2 MiB/s  batches=45  oracle=None
+[69/72] hdfs  sha256             rep2    222.0 MiB/s  batches=95  oracle=None
+[70/72] bgl   sha256-batch1      rep0     30.6 MiB/s  batches=709  oracle={'bad_objects': 0, 'unsafe_commits': 0, 'complete': True, 'manifest_start_understated': 0}
+[71/72] ssh   size-only          rep1    190.1 MiB/s  batches=5  oracle=None
+[72/72] bgl   size-only          rep2    210.9 MiB/s  batches=45  oracle=None
+== done Mon Nov 23 06:43:02 CET 2026
+exit 0

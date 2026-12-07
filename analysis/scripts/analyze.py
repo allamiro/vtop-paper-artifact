@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn experiment results into statistics, LaTeX tables, and PDF figures, for one build (result set).
 
-  analyze.py [--set v070|v0102|v0104] [--out DIR] [--stamp SHA]
+  analyze.py [--set v070|v0102|v0104|v0110|v0111] [--out DIR] [--stamp SHA]
 
 --set v070 (default) reads the v0.7.0 campaign (the v1.0.x paper) and writes, as before,
   analysis/summary.json, analysis/tables/*.tex, analysis/figures/*.pdf.
@@ -12,6 +12,10 @@
   the v0.7.0 outputs or paper/.
 --set v0104 the same campaign re-run on vtop-engine v0.10.4 (decision D16; results 20261122-v0104-* and the
   2026-11-22 cloud sessions), written to analysis/v0104/.
+--set v0110 the same campaign on vtop-engine v0.11.0 (decision D18; prepared before the tag, refused while a
+  PLACEHOLDER path is left; see research/experiments/REPIN-v0110.md), written to analysis/v0110/.
+--set v0111 the same campaign on vtop-engine v0.11.1 (D18, C48: v0.11.0 + #932; the paper's build), written to
+  analysis/v0111/.
 --out DIR   write summary.json, tables/ and figures/ under DIR instead (e.g. a scratch dir for a reproduction diff).
 --stamp SHA the commit recorded as generated_from_commit and in table headers (default: git HEAD).
 
@@ -49,6 +53,10 @@ RNG = np.random.default_rng(20261110)
 # Result sets. Paths are relative to research/experiments/. "extras" switches on the sections that only the
 # v0.10.2 set has (power-cut details, batch sizes, cloud, v010 model); the v070 path is byte-for-byte the
 # script that produced the submitted paper's summary.json.
+# D18: date of the v0.11.0 local campaign folders (<date>-v0110-*); repin.sh rewrites it at tag time.
+V0110_DATE = "20261123"
+# D18/C48: date of the v0.11.1 local campaign folders (<date>-v0111-*); repin.sh --set v0111 rewrites it.
+V0111_DATE = "20261123"
 SETS = {
     "v070": {
         "label": "v0.7.0", "out": R / "analysis", "run_glob": "*/results/20261110-v070-*/run.json",
@@ -163,6 +171,101 @@ SETS = {
         },
         "extras": True,
     },
+    # Decision D18 (2026-11-22): re-pin to vtop-engine v0.11.0 (tag not out when this entry was written). PREPARED
+    # BEFORE THE TAG: every path containing PLACEHOLDER is filled in at tag time (research/experiments/REPIN-v0110.md
+    # step E1); configure() refuses this set while one is left. Local campaign folders are <V0110_DATE>-v0110-*
+    # (research/experiments/run_v0110.sh, written by repin.sh). Cloud session folders get their names when the VMs
+    # run. Model: the v010 sweeps are shared ONLY if the v0.11.0 pipelined path is judged covered by the model
+    # (REPIN-v0110.md section F1); otherwise point the model keys at the new v011 sweep files.
+    "v0110": {
+        "label": "v0.11.0", "out": R / "analysis/v0110", "run_glob": f"*/results/{V0110_DATE}-v0110-*/run.json",
+        "model010": "../state-machine/results/20261120-v010-sweep.json",
+        "model010_nonmonotone": "../state-machine/results/20261120-v010-sweep-nonmonotone.json",
+        "model010_resume_newest": "../state-machine/results/20261120-v010-sweep-resume-newest.json",
+        "model010_ablation": "../state-machine/results/20261121-v010-rule-ablation.json",
+        "model_reference_v060": "rq1-source-safety/results/20261110-model-sweep/sweep.json",
+        "crash": f"rq1-source-safety/results/{V0110_DATE}-v0110-crash",
+        "kafka": f"rq1-source-safety/results/{V0110_DATE}-v0110-kafka",
+        "tamper": f"rq2-corruption-recovery/results/{V0110_DATE}-v0110-tamper",
+        "norecheck": f"rq2-corruption-recovery/results/{V0110_DATE}-v0110-norecheck",
+        "cost": f"rq3-cost-ablation/results/{V0110_DATE}-v0110-cost",
+        "cost_run": f"rq3-cost-ablation/results/{V0110_DATE}-v0110-cost-run",
+        "minio": None, "latency": None,
+        "rq4": f"rq4-baselines/results/{V0110_DATE}-v0110-rq4",  # VTOP side only
+        "rq4_confluent": "rq4-baselines/results/20261111-v070-rq4",
+        "rq4_extra": ["rq4-baselines/results/20261111-rq4-vector", "rq4-baselines/results/20261111-rq4-fluentbit"],
+        "cloud_cost": ["rq5-cloud/cost/results/PLACEHOLDER-cost-t4g.medium-run_id",
+                       "rq5-cloud/cost/results/PLACEHOLDER-hdfs-recheck-t4g.large-run_id"],
+        "cloud_wan": ["rq5-cloud/wan/results/PLACEHOLDER-eu-west-1-run_id",
+                      "rq5-cloud/wan/results/PLACEHOLDER-ap-southeast-2-run_id",
+                      "rq5-cloud/wan/results/PLACEHOLDER-sa-east-1-run_id",
+                      "rq5-cloud/wan/results/PLACEHOLDER-ap-northeast-1-run_id"],
+        "cloud_wan_combined": "rq5-cloud/wan/results/combined-v0110/summary.json",
+        "cloud_tamper": "rq5-cloud/tamper/results/PLACEHOLDER-aws-run_id",
+        "cloud_tamper_local": [f"rq5-cloud/tamper/results/{V0110_DATE}-local-minio-v0110",
+                               f"rq5-cloud/tamper/results/{V0110_DATE}-local-minio-v0110-rep2",
+                               f"rq5-cloud/tamper/results/{V0110_DATE}-local-al2023-linux-v0110"],
+        "cloud_scale": "rq5-cloud/scale/results/PLACEHOLDER-scale-session",
+        "cloud_perf": ["rq5-cloud/perf/results/PLACEHOLDER-use1-broker-dir/results",
+                       "rq5-cloud/perf/results/PLACEHOLDER-apse2-broker-dir/results"],
+        "cloud_perf_reps": ["tput=5,live=3,kill=3", "tput=3,live=2,kill=2"],
+        "cloud_perf_combined": "rq5-cloud/perf/results/combined-v0110",
+        # Carried from v0104 (#882 is in every release since v0.10.3); re-check against the v0.11.0 tamper runs.
+        "tamper_engine_changes": {
+            ("MAC-SWAP-OFF", "vm_noledger"): "#882 (v0.10.3): verify-manifest binds a manifest to the key it names",
+            ("MAC-SWAP-OFF", "vm_ledger"): "#882 (v0.10.3): verify-manifest binds a manifest to the key it names",
+            ("MAC-SWAP-ON", "vm_noledger"): "#882 (v0.10.3): verify-manifest binds a manifest to the key it names",
+            ("MAC-SWAP-ON", "vm_ledger"): "#882 (v0.10.3): verify-manifest binds a manifest to the key it names",
+        },
+        "extras": True,
+    },
+    # Decision D18, C48 (2026-11-23): the paper's build is vtop-engine v0.11.1 (a7b4491e = v0.11.0 + #932, the 1 MiB
+    # uncompressed-write fix for the RQ3 nocomp regression). A copy of "v0110" with the names switched: the v0.11.0
+    # local folders (20261123-v0110-*) stay as a replication, so this set needs its own <V0111_DATE>-v0111-* folders
+    # (research/experiments/run_v0111.sh). Cloud PLACEHOLDERs are filled after the AWS legs (REPIN-v0110.md step E1).
+    # Model keys: the v010 sweeps, as in v0110, plus (C50) the v011 pipelined-path model of C45 and its rule ablation,
+    # which add the "Pipelined path" rows of rq1_model.tex (Table S5) and summary rq1_model_v011.
+    "v0111": {
+        "label": "v0.11.1", "out": R / "analysis/v0111", "run_glob": f"*/results/{V0111_DATE}-v0111-*/run.json",
+        "model010": "../state-machine/results/20261120-v010-sweep.json",
+        "model010_nonmonotone": "../state-machine/results/20261120-v010-sweep-nonmonotone.json",
+        "model010_resume_newest": "../state-machine/results/20261120-v010-sweep-resume-newest.json",
+        "model010_ablation": "../state-machine/results/20261121-v010-rule-ablation.json",
+        "model011": "../state-machine/results/20261122-v011-pipelined.json",
+        "model011_ablation": "../state-machine/results/20261122-v011-rule-ablation.json",
+        "model_reference_v060": "rq1-source-safety/results/20261110-model-sweep/sweep.json",
+        "crash": f"rq1-source-safety/results/{V0111_DATE}-v0111-crash",
+        "kafka": f"rq1-source-safety/results/{V0111_DATE}-v0111-kafka",
+        "tamper": f"rq2-corruption-recovery/results/{V0111_DATE}-v0111-tamper",
+        "norecheck": f"rq2-corruption-recovery/results/{V0111_DATE}-v0111-norecheck",
+        "cost": f"rq3-cost-ablation/results/{V0111_DATE}-v0111-cost",
+        "cost_run": f"rq3-cost-ablation/results/{V0111_DATE}-v0111-cost-run",
+        "minio": None, "latency": None,
+        "rq4": f"rq4-baselines/results/{V0111_DATE}-v0111-rq4",  # VTOP side only
+        "rq4_confluent": "rq4-baselines/results/20261111-v070-rq4",
+        "rq4_extra": ["rq4-baselines/results/20261111-rq4-vector", "rq4-baselines/results/20261111-rq4-fluentbit"],
+        "cloud_cost": ["rq5-cloud/cost/results/20261123T075141Z-i-08103b83185393821",
+                       "rq5-cloud/cost/results/20261123T075039Z-i-06644037c778e9a0d"],
+        "cloud_wan": ["rq5-cloud/wan/results/20261123T074916Z-eu-west-1-i-03de76bd4b8797cbb",
+                      "rq5-cloud/wan/results/20261123T074941Z-ap-southeast-2-i-0e63d1b13f132a752",
+                      "rq5-cloud/wan/results/20261123T074959Z-sa-east-1-i-0de275e3cd32cbd68",
+                      "rq5-cloud/wan/results/20261123T075022Z-ap-northeast-1-i-083503a3aaeff4a1a"],
+        "cloud_wan_combined": "rq5-cloud/wan/results/combined-v0111/summary.json",
+        "cloud_tamper": "rq5-cloud/tamper/results/20261123T075008Z-i-0984271bb850a5b29",
+        "cloud_tamper_local": [f"rq5-cloud/tamper/results/{V0111_DATE}-local-minio-v0111",
+                               f"rq5-cloud/tamper/results/{V0111_DATE}-local-minio-v0111-rep2",
+                               f"rq5-cloud/tamper/results/{V0111_DATE}-local-al2023-linux-v0111"],
+        "cloud_scale": "rq5-cloud/scale/results/20261123T074858Z-scale",
+        "cloud_perf": ["rq5-cloud/perf/results/20261123T075048Z-use1-broker-i-00532983fc83689ec/results",
+                       "rq5-cloud/perf/results/20261123T074943Z-apse2-broker-i-0e4683214148dd05c/results"],
+        "cloud_perf_reps": ["tput=5,live=3,kill=3", "tput=3,live=2,kill=2"],
+        "cloud_perf_combined": "rq5-cloud/perf/results/combined-v0111",
+        # C48: empty. The v0.11.1 AWS and local runs used the current tamper.py (b387f4a5), whose expectations already
+        # include #882 (MAC-SWAP-OFF/ON vm_* = failed), so those checks are labelled caught by the campaign analyzer
+        # itself; no DIFFERS is left to re-label (the v0104 AWS run predated that expectation fix).
+        "tamper_engine_changes": {},
+        "extras": True,
+    },
 }
 
 # Validated categorical palette (dataviz reference, light mode) + hatches for print.
@@ -181,9 +284,24 @@ summary: dict = {}
 SET, C, OUT, OUT_T, OUT_F, GIT = "v070", SETS["v070"], None, None, None, ""
 
 
+def _leaf_strings(v):
+    """Every string inside a SETS entry (values of dicts, items of lists)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from _leaf_strings(x)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            yield from _leaf_strings(x)
+
+
 def configure(set_name: str, out: str | None, stamp: str | None):
     global SET, C, OUT, OUT_T, OUT_F, GIT
     SET, C = set_name, SETS[set_name]
+    left = sorted({v for v in _leaf_strings(C) if "PLACEHOLDER" in v})
+    if left:  # D18: v0110 is prepared before the tag; refuse to analyze until every path is filled in
+        raise SystemExit(f"--set {set_name}: fill in these paths first (REPIN-v0110.md step E1): {left}")
     OUT = Path(out).resolve() if out else C["out"]
     OUT_T, OUT_F = OUT / "tables", OUT / "figures"
     OUT_T.mkdir(parents=True, exist_ok=True)
@@ -802,6 +920,8 @@ def rq1_model_v010():
     t = [header("E-RQ1-M v010 model sweep, grouped (full table: rq1_model_full.tex)"),
          r"\begin{tabular}{@{}lcrrrr@{}}", r"\toprule",
          r"Design & $B$ & Configs & States & Violated & Smallest$^a$ \\", r"\midrule"]
+    if C.get("model011"):  # C50: two model parts; label the cycle model's rows (older sets stay byte-identical)
+        t.append(r"\multicolumn{6}{@{}l}{\emph{Commit cycle} ($B$ batches of a unit per cycle)} \\")
     grouped = {}
     for key in [("v010", 1), ("v010", 2), ("v010", 3), ("v010-nohold", 1), ("v010-nohold", 2),
                 ("refusal", 1), ("refusal", 2), ("v060", 1)]:
@@ -847,6 +967,8 @@ def rq1_model_v010():
             t.append(f"{label} & {brng} & {len(g)} & {rng} & {len(viol)} & "
                      f"{'--' if smallest is None else f'{smallest:,}'} \\\\")
         summary["rq1_model_ablation"] = ablation
+    if C.get("model011"):
+        t += rq1_model_v011()
     t += [r"\bottomrule", r"\end{tabular}"]
     (OUT_T / "rq1_model.tex").write_text("\n".join(t) + "\n")
     summary["rq1_model_grouped"] = grouped
@@ -863,6 +985,101 @@ def rq1_model_v010():
         "refusal_smallest_violation": {b: grouped[f"refusal|B{b}"]["smallest_violation"] for b in (1, 2)},
         "guard_only_smallest_violation": grouped["v060|B1"]["smallest_violation"],
     }
+
+
+def rq1_model_v011() -> list[str]:
+    """C50: the v011 model of the pipelined archive path (v0.11.x: up to W batches of a unit in flight, one step per
+    ledger row, commits from the seal-order queue front; C45, state-machine/results/20261122-v011-pipelined.md) and its
+    single-rule ablation, as grouped rows under the cycle model's rows of rq1_model.tex (Table S5), with every
+    configuration in summary rq1_model_v011. The B column of these rows is W. Returns the table lines."""
+    rows = json.loads((EXP / C["model011"]).read_text())
+    abl = json.loads((EXP / C["model011_ablation"]).read_text())
+
+    def kind(p):
+        # The protocol grid has N >= 3; the N = 2 rows with rows in seal order are the controls of the assumption
+        # checks (WAL-tail loss vs any-row loss; refused insert with 8f9bc20's rule), not sweep configurations.
+        if p.get("refusals"):
+            return "refusal"
+        if p.get("loss_any"):
+            return "loss_any"
+        if p.get("insert_fails"):
+            return "insert_fix" if p.get("insert_fix") else "insert_unfixed"
+        if p["rows"] == "task":
+            return "task"
+        return "v011" if p["ranges"] >= 3 else "wal_tail_control"
+
+    def rec(r, k):
+        p = r["params"]
+        return {**p, "kind": k, "states": r["states"],
+                "result": "holds" if r["violation"] is None else f"{r['violation']['property']} violated",
+                "D1_states": r.get("unrepairable_states", 0), "D2_states": r.get("damaged_commit_states", 0),
+                "stalled": r.get("stalled", 0), "deadlocks": r.get("deadlocks", 0), "hole_states": r.get("hole_states", 0),
+                "holds": r.get("holds", 0), "max_duplicates": r["max_duplicates"],
+                # trace = init, the steps before the violation, "(next step violates)": steps = the violating commit included
+                "steps": len(r["violation"]["trace"]) - 1 if r["violation"] else None}
+
+    out = [rec(r, kind(r["params"])) for r in rows] + [rec(r, r["params"]["variant"]) for r in abl]
+
+    def group(g):
+        viol = [o for o in g if o["result"] != "holds"]
+        st = [o["states"] for o in g]
+        return {"configs": len(g), "W": sorted({o["width"] for o in g}), "states_min": min(st), "states_max": max(st),
+                "violated": len(viol), "smallest_violation": min((o["states"] for o in viol), default=None),
+                "smallest_violation_W": min(viol, key=lambda o: o["states"])["width"] if viol else None,
+                "max_states_holding": max((o["states"] for o in g if o["result"] == "holds"), default=None),
+                "violated_W": sorted({o["width"] for o in viol}), "stalled_max": max(o["stalled"] for o in g),
+                "deadlocks_max": max(o["deadlocks"] for o in g), "D2_max": max(o["D2_states"] for o in g),
+                "hole_states_max": max(o["hole_states"] for o in g), "max_duplicates": max(o["max_duplicates"] for o in g)}
+
+    names = {"v011": "Protocol", "task": "Rows by task$^e$", "refusal": "Refused hand-back$^b$",
+             "v011-nohandback": "No hand-back", "v011-noorder": "No front-only commit",
+             "v011-nosupersede": "No hold (superseding)"}
+    t = ["% Pipelined path: v011 model, " + C["model011"].removeprefix("../") + " and "
+         + C["model011_ablation"].removeprefix("../") + " (summary rq1_model_v011); the B column is W",
+         r"\midrule",
+         r"\multicolumn{6}{@{}l}{\emph{Pipelined path}$^d$ ($W$ batches of a unit in flight)} \\"]
+    groups = {}
+    for k in ("v011", "task", "refusal"):
+        for w in sorted({o["width"] for o in out if o["kind"] == k}):
+            groups[f"{k}|W{w}"] = group([o for o in out if o["kind"] == k and o["width"] == w])
+    for k in ("v011-nohandback", "v011-noorder", "v011-nosupersede"):
+        groups[k] = group([o for o in out if o["kind"] == k])
+    for key, g in groups.items():
+        k = key.split("|")[0]
+        bs = g["W"]
+        brng = f"{bs[0]}" if len(bs) == 1 else f"{bs[0]}--{bs[-1]}"
+        rng = f"{g['states_min']:,}" if g["states_min"] == g["states_max"] else f"{g['states_min']:,}--{g['states_max']:,}"
+        sm = g["smallest_violation"]
+        t.append(f"{names[k]} & {brng} & {g['configs']} & {rng} & {g['violated']} & "
+                 f"{'--' if sm is None else f'{sm:,}'} \\\\")
+    checks = {k: group([o for o in out if o["kind"] == k])
+              for k in ("loss_any", "wal_tail_control", "insert_unfixed", "insert_fix")}
+    prot = [o for o in out if o["kind"] == "v011"]
+    summary["rq1_model_v011"] = {
+        "source": C["model011"].removeprefix("../"), "ablation_source": C["model011_ablation"].removeprefix("../"),
+        "rows": out, "groups": groups, "assumption_checks": checks,
+        "claims": {
+            "protocol_configs": len(prot), "protocol_violations": sum(o["result"] != "holds" for o in prot),
+            "largest_safe_states": max(o["states"] for o in prot if o["result"] == "holds"),
+            "protocol_max_ranges": max(o["ranges"] for o in prot), "protocol_max_W": max(o["width"] for o in prot),
+            "protocol_hole_states": sum(o["hole_states"] for o in prot),
+            "protocol_stalled_max": max(o["stalled"] for o in prot),
+            "protocol_deadlocks_max": max(o["deadlocks"] for o in prot),
+            "protocol_D2_max": max(o["D2_states"] for o in prot),
+            "task_smallest_violation": groups["task|W2"]["smallest_violation"],
+            "task_smallest_violation_steps": min((o for o in out if o["kind"] == "task" and o["result"] != "holds"),
+                                                 key=lambda o: o["states"])["steps"],
+            "task_violated_W1": groups["task|W1"]["violated"],
+            "nohandback_smallest_violation": groups["v011-nohandback"]["smallest_violation"],
+            "noorder_smallest_violation": groups["v011-noorder"]["smallest_violation"],
+            "noorder_smallest_violation_W": groups["v011-noorder"]["smallest_violation_W"],
+            "nosupersede_smallest_violation": groups["v011-nosupersede"]["smallest_violation"],
+            "nosupersede_violated_W": groups["v011-nosupersede"]["violated_W"],
+            "noorder_violated_W": groups["v011-noorder"]["violated_W"],
+            "refusal_smallest_violation": groups["refusal|W2"]["smallest_violation"],
+        },
+    }
+    return t
 
 
 def log_batch_sizes(result_dir: Path, only_prefix: str | None = None) -> dict:

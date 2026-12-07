@@ -149,6 +149,19 @@ what happened, why it matters, what we do now. Newest last. Facts only; mark any
   peak (`/proc/<pid>/status` VmHWM, sampled) was ≈ 68 MiB while `ru_maxrss` read 139 MiB. E-RQ5-SCALE records VmHWM per
   engine; COST's RSS column is withdrawn (throughput, CPU seconds and correctness are unaffected).
 
+## Capacity and quotas (2026-11-23, v0.11.1 re-pin)
+
+- **InsufficientInstanceCapacity can hit one AZ and then another within a minute** (t4g.medium in us-east-1a, then
+  us-east-1c). `run-ec2.sh` picks the first AZ that offers the type; set `AZ=<zone>` to pin another one and retry.
+  Nothing is launched on a refusal, but the staged code stays in `<stage>/code/` (harmless).
+- **Read the vCPU quota instead of assuming it.** The us-east-1 Standard On-Demand quota (L-1216C47A) went from 16 to
+  1,920 (read with the root profile; the operator cannot read Service Quotas); the four WAN regions are still at 8.
+  The SCALE launcher's guard counts every running instance in the region, other projects' included, so set
+  `VCPU_CAP` to their vCPUs plus 16 when they run.
+- **Never edit a launcher while a copy of it is running.** bash reads a script as it executes; editing `run-ec2.sh`
+  during six legs' wait loops made each fail after its loop ("unexpected EOF") and skip the download. The VMs were
+  fine; their results were fetched by hand. Copy the script first, or edit only when no launch is in flight.
+
 ## Resources created (for clean-up)
 
 | Resource | Name | Created |
@@ -160,3 +173,4 @@ what happened, why it matters, what we do now. Newest last. Facts only; mark any
 | Default VPC us-east-1 (tag project=vtop-eval; free; keep or delete with `aws ec2 delete-vpc` after removing its subnets/IGW) | `vpc-0a3c0da0f712a8b93` | 2026-11-20 |
 | Smoke VM (self-terminating) | `i-0e8cada773da9188c` | 2026-11-20 18:05Z |
 - 2026-11-21: bucket `vtop-eval-lock-XXXXXXXXXXXX` (Object Lock, versioned, lifecycle on `tamper/`) and managed policies `vtop-eval-tamper-ec2`, `vtop-eval-tamper-ec2-optional` (role) and `vtop-eval-tamper-operator` (user). Remove after the campaign: detach and delete the policies, empty (after retention) and delete the bucket.
+- 2026-11-23 (C48, v0.11.1 re-pin): the study bucket, the lock bucket and the three tamper policies recreated after the 2026-11-22 close-out (list `.tmp/v0111-aws/D0-created.txt`); delete them again at the D15 close-out.

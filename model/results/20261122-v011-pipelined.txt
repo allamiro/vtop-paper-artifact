@@ -1,0 +1,54 @@
+v011 rows=seal N=3 W=1 fails=0 crashes=0 loss=0 muts=0: OK             states=28 depth=27 terminal=1 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=seal N=3 W=1 fails=1 crashes=0 loss=0 muts=0: OK             states=233 depth=34 terminal=10 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=seal N=3 W=1 fails=0 crashes=1 loss=0 muts=0: OK             states=201 depth=32 terminal=8 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=seal N=3 W=1 fails=1 crashes=1 loss=0 muts=0: OK             states=1818 depth=39 terminal=81 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.03s)
+v011 rows=seal N=3 W=1 fails=1 crashes=1 loss=1 muts=0: OK             states=3473 depth=39 terminal=158 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.05s)
+v011 rows=seal N=3 W=1 fails=0 crashes=1 loss=0 muts=1: OK             states=294 depth=35 terminal=14 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=30 D2=0 max_dup=1 (0.0s)
+v011 rows=seal N=3 W=1 fails=1 crashes=2 loss=1 muts=1: OK             states=44861 depth=49 terminal=2401 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=6140 D2=0 max_dup=3 (1.01s)
+v011 rows=seal N=3 W=2 fails=0 crashes=0 loss=0 muts=0: OK             states=112 depth=25 terminal=1 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=seal N=3 W=2 fails=1 crashes=0 loss=0 muts=0: OK             states=1381 depth=39 terminal=18 stalled=0 deadlocks=0 I7holes=0 holds=28 D1=0 D2=0 max_dup=0 (0.03s)
+v011 rows=seal N=3 W=2 fails=0 crashes=1 loss=0 muts=0: OK             states=1751 depth=36 terminal=24 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.03s)
+v011 rows=seal N=3 W=2 fails=1 crashes=1 loss=0 muts=0: OK             states=25523 depth=50 terminal=475 stalled=0 deadlocks=0 I7holes=0 holds=392 D1=0 D2=0 max_dup=0 (0.62s)
+v011 rows=seal N=3 W=2 fails=1 crashes=1 loss=1 muts=0: OK             states=68084 depth=50 terminal=1079 stalled=0 deadlocks=0 I7holes=0 holds=918 D1=0 D2=0 max_dup=0 (2.54s)
+v011 rows=seal N=3 W=2 fails=0 crashes=1 loss=0 muts=1: OK             states=3068 depth=39 terminal=46 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=218 D2=0 max_dup=1 (0.06s)
+v011 rows=seal N=3 W=2 fails=1 crashes=2 loss=1 muts=1: OK             states=3436430 depth=64 terminal=66642 stalled=0 deadlocks=0 I7holes=0 holds=32956 D1=213974 D2=0 max_dup=3 (166.27s)
+v011 rows=seal N=3 W=3 fails=1 crashes=1 loss=1 muts=0: OK             states=863696 depth=61 terminal=5121 stalled=0 deadlocks=0 I7holes=0 holds=21032 D1=0 D2=0 max_dup=0 (57.39s)
+v011 rows=seal N=3 W=3 fails=1 crashes=1 loss=1 muts=1: OK             states=1505458 depth=64 terminal=9977 stalled=0 deadlocks=0 I7holes=0 holds=37228 D1=28964 D2=0 max_dup=2 (83.32s)
+v011 rows=seal N=4 W=2 fails=1 crashes=1 loss=1 muts=0: OK             states=161182 depth=59 terminal=1967 stalled=0 deadlocks=0 I7holes=0 holds=1818 D1=0 D2=0 max_dup=0 (6.35s)
+v011 rows=seal N=4 W=2 fails=2 crashes=1 loss=1 muts=0: OK             states=2239877 depth=73 terminal=32252 stalled=0 deadlocks=0 I7holes=0 holds=29736 D1=0 D2=0 max_dup=0 (101.62s)
+v011 rows=seal N=4 W=2 fails=1 crashes=2 loss=1 muts=1: OK             states=10302437 depth=73 terminal=157894 stalled=0 deadlocks=0 I7holes=0 holds=89980 D1=1083514 D2=0 max_dup=3 (422.64s)
+v011 rows=seal N=4 W=3 fails=1 crashes=1 loss=0 muts=0: OK             states=823363 depth=70 terminal=5143 stalled=0 deadlocks=0 I7holes=0 holds=21368 D1=0 D2=0 max_dup=0 (35.83s)
+v011 rows=task N=2 W=2 fails=0 crashes=1 loss=0 muts=0: VIOLATION I2   states=121 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=4 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=task N=2 W=1 fails=0 crashes=1 loss=0 muts=0: OK             states=117 depth=23 terminal=6 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=task N=3 W=1 fails=0 crashes=0 loss=0 muts=0: OK             states=28 depth=27 terminal=1 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=task N=3 W=1 fails=1 crashes=0 loss=0 muts=0: OK             states=233 depth=34 terminal=10 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=task N=3 W=1 fails=0 crashes=1 loss=0 muts=0: OK             states=201 depth=32 terminal=8 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=task N=3 W=1 fails=1 crashes=1 loss=0 muts=0: OK             states=1818 depth=39 terminal=81 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.04s)
+v011 rows=task N=3 W=1 fails=1 crashes=1 loss=1 muts=0: OK             states=3473 depth=39 terminal=158 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.08s)
+v011 rows=task N=3 W=1 fails=0 crashes=1 loss=0 muts=1: OK             states=294 depth=35 terminal=14 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=30 D2=0 max_dup=1 (0.01s)
+v011 rows=task N=3 W=1 fails=1 crashes=2 loss=1 muts=1: OK             states=44861 depth=49 terminal=2401 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=6140 D2=0 max_dup=3 (1.23s)
+v011 rows=task N=3 W=2 fails=0 crashes=0 loss=0 muts=0: OK             states=132 depth=25 terminal=1 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.0s)
+v011 rows=task N=3 W=2 fails=1 crashes=0 loss=0 muts=0: OK             states=1609 depth=39 terminal=18 stalled=0 deadlocks=0 I7holes=0 holds=32 D1=0 D2=0 max_dup=0 (0.05s)
+v011 rows=task N=3 W=2 fails=0 crashes=1 loss=0 muts=0: VIOLATION I2   states=125 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=4 holds=0 D1=0 D2=0 max_dup=0 (0.01s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=task N=3 W=2 fails=1 crashes=1 loss=0 muts=0: VIOLATION I2   states=257 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=7 holds=0 D1=0 D2=0 max_dup=0 (0.01s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=task N=3 W=2 fails=1 crashes=1 loss=1 muts=0: VIOLATION I2   states=725 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=26 holds=0 D1=0 D2=0 max_dup=0 (0.05s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=task N=3 W=2 fails=0 crashes=1 loss=0 muts=1: VIOLATION I2   states=128 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=4 holds=0 D1=0 D2=0 max_dup=0 (0.01s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=task N=3 W=2 fails=1 crashes=2 loss=1 muts=1: VIOLATION I2   states=1144 depth=8 terminal=0 stalled=0 deadlocks=0 I7holes=64 holds=0 D1=0 D2=0 max_dup=0 (0.08s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=seal N=2 W=2 fails=0 crashes=1 loss=1 muts=0 loss_any: VIOLATION I2   states=536 depth=12 terminal=0 stalled=0 deadlocks=0 I7holes=8 holds=0 D1=0 D2=0 max_dup=0 (0.02s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=seal N=3 W=2 fails=1 crashes=1 loss=1 muts=0 loss_any: VIOLATION I2   states=2234 depth=12 terminal=0 stalled=0 deadlocks=0 I7holes=41 holds=9 D1=0 D2=0 max_dup=0 (0.18s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=seal N=2 W=2 fails=0 crashes=1 loss=1 muts=0: OK             states=1550 depth=27 terminal=29 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.05s)
+v011 rows=seal N=3 W=2 fails=1 crashes=0 loss=0 muts=0 refusals=1: VIOLATION I2   states=278 depth=12 terminal=0 stalled=0 deadlocks=0 I7holes=0 holds=4 D1=0 D2=0 max_dup=0 (0.01s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=seal N=2 W=2 fails=0 crashes=1 loss=0 muts=0 insert_fails=1: VIOLATION I2   states=247 depth=9 terminal=0 stalled=0 deadlocks=0 I7holes=5 holds=0 D1=0 D2=0 max_dup=0 (0.01s)
+   commit sets C=2 but range 0 was never archived and verified
+v011 rows=seal N=2 W=2 fails=0 crashes=1 loss=0 muts=0 insert_fails=1 insert_fix: OK             states=1664 depth=32 terminal=28 stalled=0 deadlocks=0 I7holes=0 holds=0 D1=0 D2=0 max_dup=0 (0.05s)
+v011 rows=seal N=3 W=2 fails=1 crashes=1 loss=1 muts=0 insert_fails=1 insert_fix: OK             states=161194 depth=54 terminal=2158 stalled=0 deadlocks=0 I7holes=0 holds=2088 D1=0 D2=0 max_dup=0 (6.12s)
+v011 rows=seal N=3 W=2 fails=1 crashes=2 loss=1 muts=1 insert_fails=1 insert_fix: OK             states=8128532 depth=68 terminal=133284 stalled=0 deadlocks=0 I7holes=0 holds=75076 D1=500469 D2=0 max_dup=3 (375.6s)

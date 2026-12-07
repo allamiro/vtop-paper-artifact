@@ -8,7 +8,9 @@ research/state-machine/model/vtop_model.py. Nothing here is measured data.
 Outputs (vector PDF, IEEE sizes) in research/analysis/figures/:
   diagram-architecture.pdf    single column  (Section III / VI)
   diagram-lifecycle.pdf       double column  (Section IV; compiled from paper/figures/src/lifecycle.tex)
-  diagram-counterexample.pdf  single column  (Section V, replaces the bar chart)
+  diagram-counterexample.pdf  single column  (Section V, replaces the bar chart); since C50 a third unsafe row from
+                              the v011 pipelined-path model (rows written by the upload tasks, W = 2, one kill;
+                              research/state-machine/results/20261122-v011-pipelined.md, smallest counterexample)
 
 Style matches research/analysis/scripts/make_protocol_figures.py (same palette
 and serif font) so the paper's figures read as one set; hatching keeps the
@@ -196,30 +198,37 @@ def lifecycle():
 
 # --------------------------------------------------------------------------- counterexample
 def counterexample():
-    """Source positions and the committed marker C in the model's shortest traces."""
-    fig, ax = canvas(3.5, 1.8, 10.0, 6.0)
+    """Source positions and the committed marker C in the models' shortest traces. Rows 1, 2, 4: the v010 cycle model
+    (vtop_model.py); row 3 (C50): the v011 pipelined-path model (vtop_model_v011.py --rows task --ranges 2 --width 2
+    --crashes 1 --trace: r0 and r1 sealed, r1's task writes its row and verifies, kill, recovery finds no row for r0
+    and commits r1, C := 2)."""
+    fig, ax = canvas(3.5, 2.35, 10.0, 7.8)
     rows = [
         ("Guard-only, $B=1$", "r0 fails; next cycle r1 verifies and\ncommits; failed range not handed back",
          ["fail", "ok", "none"], True),
         ("No hold-back, $B=2$", "r0 and r1 sealed in one cycle; r0 fails,\nr1 commits before r0 is handed back",
          ["fail", "ok", "none"], True),
+        ("Rows by task, $W=2$", "r1's row survives a kill, r0 has none;\nrecovery commits r1 past r0",
+         ["norow", "ok", "none"], True),
         ("VTOP, $B=1$", "r0 fails, is rewound and re-read;\n$C$ advances only over verified ranges",
          ["replay", "ok", "none"], False),
     ]
     x0, rw, rh = 3.15, 1.9, 0.62
-    label(ax, x0 + 1.5 * rw, 5.75, "source positions of one unit", size=5.8, style="italic")
+    label(ax, x0 + 1.5 * rw, 7.55, "source positions of one unit", size=5.8, style="italic")
     for j, name in enumerate(["r0", "r1", "r2"]):
-        label(ax, x0 + (j + 0.5) * rw, 5.4, name, size=6.2, color=INK)
+        label(ax, x0 + (j + 0.5) * rw, 7.2, name, size=6.2, color=INK)
     for i, (title, note, kinds, bad) in enumerate(rows):
-        y = 4.35 - i * 1.75
+        y = 6.15 - i * 1.75
         label(ax, 0.05, y + rh / 2 + 0.1, title, color=NAVY, size=6.6, ha="left")
         label(ax, 0.05, y - 0.4, note, size=5.2, ha="left", style="italic")
         for j, k in enumerate(kinds):
             x = x0 + j * rw
-            if k == "fail":
-                ax.add_patch(Rectangle((x, y), rw - 0.08, rh, facecolor="white", edgecolor=RED, hatch="////", lw=0.8))
-                ax.text(x + rw / 2 - 0.04, y + rh / 2, "FAILED", ha="center", va="center", fontsize=5.8, color=RED,
-                        fontweight="bold", bbox=dict(boxstyle="square,pad=0.12", facecolor="white", edgecolor="none"))
+            if k in ("fail", "norow"):  # failure paths hatched (and the missing row dashed) for grayscale prints
+                ax.add_patch(Rectangle((x, y), rw - 0.08, rh, facecolor="white", edgecolor=RED, lw=0.8,
+                                       hatch="////" if k == "fail" else "....", linestyle="-" if k == "fail" else "--"))
+                ax.text(x + rw / 2 - 0.04, y + rh / 2, "FAILED" if k == "fail" else "no row", ha="center", va="center",
+                        fontsize=5.8, color=RED, fontweight="bold",
+                        bbox=dict(boxstyle="square,pad=0.12", facecolor="white", edgecolor="none"))
             elif k in ("ok", "replay"):
                 ax.add_patch(Rectangle((x, y), rw - 0.08, rh, facecolor=BLUE, edgecolor=BLUE, lw=0.8))
                 label(ax, x + rw / 2 - 0.04, y + rh / 2, "re-read,\nverified" if k == "replay" else "verified",
