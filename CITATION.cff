@@ -8,7 +8,7 @@ authors:
     given-names: Tamir
     affiliation: "Department of Computational and Data Sciences, George Mason University"
 version: "1.2.0"
-date-released: "2026-12-07"
+date-released: "2026-12-23"
 license: [MIT, CC-BY-4.0]
 doi: "10.5281/zenodo.24124443"
 identifiers:

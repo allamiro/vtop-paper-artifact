@@ -3,7 +3,7 @@
 Every version keeps the content of the versions before it. Results from different engine builds are
 kept in separate archives and tables and are never merged.
 
-## v1.2.0 (2026-12-07)
+## v1.2.0 (2026-12-23)
 
 Primary build: **vtop-engine v0.11.1** (a7b4491; v0.11.0 + #932), the build the paper now reports (decision D18).
 Archived builds, kept side by side and never merged with it: **v0.10.4** (be5b419, primary in v1.1.0), **v0.10.2**
@@ -57,6 +57,12 @@ Engine pins for v0.11.1 (how they were checked is in the README): tag a7b4491 (t
 
 **Redaction:** as in v1.1.0 (README, section Data), applied to the new archives; in the re-pin notes the names of the
 tools that wrote them and the internal task identifiers of the review steps are removed (text only, no measured value).
+
+**Corrected before release (2026-12-23)**
+- Row E11 (encryption at rest) of `analysis/v0111/NUMBERS*.md` and `analysis/v0104/NUMBERS-v070.md`, and the two
+  generators: it said the feature was not released. SSE-S3 and SSE-KMS exist since vtop-engine v0.10.3 (engine PR
+  #856), off by default; the runs did not enable them, so objects carried each bucket's default encryption. The
+  row stays "not evaluated" (H2.8 open). No measured value changes.
 
 ## v1.1.0 (2026-11-22)
 

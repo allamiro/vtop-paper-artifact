@@ -1,6 +1,6 @@
 c5752356d651ff9684edb006dd8d1178283d979f535707d16be0c3ba3a7c2307  ./.zenodo.json
-e6b8ec2a02bb2adbc970fa42b5cf77da343fd2cf6dd4b9d7e3bbe67c41aed359  ./CHANGELOG.md
-5d1b3c644231fb4f73aeec9c449ff1a50c1d6a8fcee7c7e276515b2757cfa36c  ./CITATION.cff
+790a391c64dc47cd7fc1b135cabc67005d97f793b52eb8e4e7fa6d9f4881fc4e  ./CHANGELOG.md
+68e56ec4388068d3a8c2d2a042d927b496e8236790e6f26766509ffb8f40ada1  ./CITATION.cff
 fc6e8092cc1eb7b70ea90d9e0f180a959f5e34e5fa34e7304bd346aee668810a  ./LICENSE
 80391918687b66a306baf86432c7509fccfc480e241e5c0ef5c3fa68d86da739  ./LICENSE-DATA
 3bc699d0490a67c00e32ca4e9bd0bd88880e3d8054352531761392d35ad426ab  ./README.md
@@ -26,9 +26,9 @@ ad72731796b3b8a9df26fd36347ab79d4d3ccab3eef81aa299adc09e9656fc1f  ./analysis/scr
 b66c853ae6ae8a50e226f05b45ecdb5f1dc142dcb91436ac5d5625f6b2cd349a  ./analysis/scripts/diff_summaries.py
 17c38eb9f80456c4ad13a3a5f82f8f7465b5aa66846f66e2eec837fbd39eb73b  ./analysis/scripts/make_numbers_v0102.py
 82e32ceb855647e0db380de607f7d27d1758d6204042f8ee330e8ef03241bd80  ./analysis/scripts/make_numbers_v0104.py
-b2cf1bcbf8ae71e45c1378ecafb9c8bd25833292df5321b7db0bfd1b5701fa09  ./analysis/scripts/make_numbers_v0104_core.py
+a5a0ec944cbe0842b168da2a44986a0610771cc13973e8890965f422a7a80833  ./analysis/scripts/make_numbers_v0104_core.py
 e90944086bf2e7f930688bbc1c8ec38584ebcbd19f3ed2c87dd80b0bdac3e917  ./analysis/scripts/make_numbers_v0111.py
-3b8800095fde3c80166515a9ff4755b9b00941889788c07352cd947c575f0fe3  ./analysis/scripts/make_numbers_v0111_core.py
+a23402b6c8c7f879de64efaa9e6524029d1524a70e0744637bb22c5ec9930250  ./analysis/scripts/make_numbers_v0111_core.py
 3077a9018f48ac9fe88340d1110a82cadb56c69688766b6b08613dac016cb0e5  ./analysis/scripts/make_paper_diagrams.py
 be40860896104a10fa714a3df24a7fac5fbfc5b4ed08d60b79427ad52ecb0e4b  ./analysis/scripts/make_protocol_figures.py
 a6b9c79c6715727195ab7e979fd3e5f47dd1c39a56004036aca69dd525380380  ./analysis/scripts/make_region_map.py
@@ -92,7 +92,7 @@ b9c2f0ae09414dccea4f98615aaefe15ba67c19f3075443f093cf8402f52d1b9  ./analysis/v01
 fb4afba2380c759d727cb6b42411cd0f367a86f1e7157e28afc2a76b37c94160  ./analysis/v0102/tables/rq5_tamper_grouped.tex
 c8580271dfb78e62ddb78f84ab4bc1c0b08e2ba3572b7980df2b1b5c07d635bc  ./analysis/v0102/tables/rq5_wan.tex
 5771bd08d8ea3891adb12d3d3932fa2c541e58149479b57c50ce9d3bf6f73dbc  ./analysis/v0104/DIFF-v0102.md
-613a615f1e7e381676bc80e6c3085b747624a5164aab3ffc1725136d854b3659  ./analysis/v0104/NUMBERS-v070.md
+1960f7d1f682d53be0ee81c9c0843fa31544d624693f8ebcaebe2ac661077ef2  ./analysis/v0104/NUMBERS-v070.md
 21f093ecd38743c11a1ca9f4ed42c6e5a7c593b3dbd348cadfc5d2ea018d3317  ./analysis/v0104/NUMBERS.md
 4a8a9f4abcf9b5d07f7b0e9bd5bf41586fa9302e054e0c703c94c638f2e4da77  ./analysis/v0104/RQ3-AB.md
 c3dfbfc74422b5ddf9c824b526786a0ded7ae38954960997d55e4bf6b86be972  ./analysis/v0104/figures/rq1-duplicates.pdf
@@ -147,8 +147,8 @@ fcaace23f668a0069e742d6d1b752e6d5873af4d784433dd40e7f01a34bcdf63  ./analysis/v01
 1c082a1bd157c2afbdadfcc6a46ed8b9ed86e53bba8f03204dee05ad0efb672e  ./analysis/v0104/tables/rq5_tamper_grouped.tex
 0c0c6795a94c154509a7330dbe4fa611306b67a2dc22d980c2b05e7aeca63ae9  ./analysis/v0104/tables/rq5_wan.tex
 a3471ad4b3be20dbf4f75c2e44310496c4511431748f379ee6c02c8eadb60c37  ./analysis/v0111/DIFF-v0104.md
-c9910b41a6a1173dc0804b958cd831cbab60aa04d65b4fdfc0125571ca7ff7de  ./analysis/v0111/NUMBERS-v070.md
-efcdcd2b1b6614b06067b9cb6fa428b80872b148342082e5841bd4e74a3be977  ./analysis/v0111/NUMBERS.md
+0d2a394af85d934010e48761d2ecd2d1966c326d95dbd3b2f2e9a341445c6d6b  ./analysis/v0111/NUMBERS-v070.md
+411fccb08c6ee251719f3467bf041461d1cf5126dba5880e90ab31984d0f49be  ./analysis/v0111/NUMBERS.md
 c3dfbfc74422b5ddf9c824b526786a0ded7ae38954960997d55e4bf6b86be972  ./analysis/v0111/figures/rq1-duplicates.pdf
 15e9b4b7081a2f7e4693b37263e27f08754ae91147e8c6ff40d93089a008846e  ./analysis/v0111/figures/rq3-batchsize.pdf
 16c4ce62c48e1ab4b0df844c1aa7553e2825339b2dc6262d44dcf1b3f6abc7ce  ./analysis/v0111/figures/rq3-stages.pdf

@@ -381,7 +381,7 @@ row("E7 (cloud)", "§VII-E", "storage faults on real S3 (D13): sinks commit past
 row("E9", "§VII-F threats", "single host, LocalFS, Docker on macOS", "all experiments", "RQ1–RQ4 still one host; cost and WAN "
     "on EC2 + S3 (one instance per run, one AZ / one VM per region, one time window)", "run.json of each campaign",
     CH + " (text only)")
-row("E11", "§III-B, §VI, §VIII", "encryption at rest", "not stated", "not evaluated (feature not released, H2.8 OPEN)", "—", NONE)
+row("E11", "§III-B, §VI, §VIII", "encryption at rest", "not stated", "not evaluated (SSE-S3/SSE-KMS available since v0.10.3, off by default; runs used each bucket's default encryption; H2.8 OPEN)", "—", NONE)
 
 # ================================================================ X1: batch sizes
 def kmax(d):
