@@ -375,5 +375,8 @@ a7b4491e). Answers: `hypotheses.md` H4.4, H3.8, H3.9, H4.5 (post hoc, indicative
   counts VTOP's bucket-creation request (409) as PUT 1 and K2 fires only on a 2xx answer (harness finding). Fluent Bit
   5.2.0 `durable` lost 1,956--8,313 lines in each of 9 K1--K3 runs; Vector 0.61.0 lost lines with `copytruncate` (both
   profiles) and, with a disk buffer, under K4 `rename` (8,319--8,526 per run).
+  **2026-12-24 (C76): the Fluent Bit and Vector figures in this item were measured with settings that depart from
+  the tools' documentation and are not established as properties of the tools; re-measured on
+  hosted runners 2026-12-24 (C78; hypotheses.md H4.5 update). VTOP's figures are unaffected.**
 - **Not in the paper:** #596, #597, #599, s29 (the engine's replicated log, outside the scope), #746
   `verify-fault` (no tool read a selected object back, so nothing was tested).

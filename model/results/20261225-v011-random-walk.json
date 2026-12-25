@@ -1,0 +1,156 @@
+[
+ {
+  "row": "protocol W=4",
+  "variant": "v011",
+  "rows": "seal",
+  "ranges": 8,
+  "width": 4,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 20000,
+  "done": 20000,
+  "cut": 0,
+  "widest": 4,
+  "violations": {
+   "I1": 0,
+   "I2": 0,
+   "I5": 0
+  }
+ },
+ {
+  "row": "protocol W=6",
+  "variant": "v011",
+  "rows": "seal",
+  "ranges": 10,
+  "width": 6,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 20000,
+  "done": 20000,
+  "cut": 0,
+  "widest": 6,
+  "violations": {
+   "I1": 0,
+   "I2": 0,
+   "I5": 0
+  }
+ },
+ {
+  "row": "protocol W=8",
+  "variant": "v011",
+  "rows": "seal",
+  "ranges": 12,
+  "width": 8,
+  "fails": 6,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 20000,
+  "done": 20000,
+  "cut": 0,
+  "widest": 8,
+  "violations": {
+   "I1": 0,
+   "I2": 0,
+   "I5": 0
+  }
+ },
+ {
+  "row": "control: rows by task W=6",
+  "variant": "v011",
+  "rows": "task",
+  "ranges": 10,
+  "width": 6,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 4000,
+  "done": 2681,
+  "cut": 0,
+  "widest": 6,
+  "violations": {
+   "I1": 0,
+   "I2": 1319,
+   "I5": 0
+  }
+ },
+ {
+  "row": "control: no hold W=6",
+  "variant": "v011-nosupersede",
+  "rows": "seal",
+  "ranges": 10,
+  "width": 6,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 4000,
+  "done": 2291,
+  "cut": 0,
+  "widest": 6,
+  "violations": {
+   "I1": 0,
+   "I2": 1709,
+   "I5": 0
+  }
+ },
+ {
+  "row": "control: no hand-back W=6",
+  "variant": "v011-nohandback",
+  "rows": "seal",
+  "ranges": 10,
+  "width": 6,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 4000,
+  "done": 1740,
+  "cut": 110,
+  "widest": 6,
+  "violations": {
+   "I1": 0,
+   "I2": 2150,
+   "I5": 0
+  }
+ },
+ {
+  "row": "control: any-order commit W=6",
+  "variant": "v011-noorder",
+  "rows": "seal",
+  "ranges": 10,
+  "width": 6,
+  "fails": 4,
+  "crashes": 3,
+  "ledger_loss": 2,
+  "mutations": 2,
+  "insert_fails": 1,
+  "insert_fix": true,
+  "walks": 4000,
+  "done": 878,
+  "cut": 0,
+  "widest": 6,
+  "violations": {
+   "I1": 0,
+   "I2": 3122,
+   "I5": 0
+  }
+ }
+]

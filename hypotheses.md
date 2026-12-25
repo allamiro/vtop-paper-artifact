@@ -619,6 +619,23 @@ lines.
   duplicated per K4 run, 2,031 missing and 2,031 duplicated per stopped run; `rename` rotation 0/0.
 - Vector `disk-buffer`: 0 gaps under K1–K3 (duplicates up to 525,788 per run); K4 `rename` 8,319–8,526 missing per
   run, K4 copytruncate 10,000–14,645; stopped copytruncate 2,031 missing per run.
+- **Caveat added 2026-12-24 (C76; engine project's harness review): the nonzero Fluent Bit and Vector cells above are
+  NOT established as properties of those tools.** Both runs' `environment.json` show Vector `fingerprint.strategy:
+  device_and_inode` (its default is `checksum`), Fluent Bit `path .../app.log*` (its tail documentation: the path
+  patterns can't match the rotated files, or they are read again) with `rotate_wait 30` (default 5) and
+  `retry_limit no_limits` (Fluent Bit's log reports it capped at 5, per the engine session; effect unverified).
+  Device-and-inode fingerprints by themselves explain Vector's copytruncate gaps and duplicates (2,031 and 2,031 in
+  each stopped run; 10,000 gaps per K4 run with acks). Not explained by these settings: Vector `disk-buffer` K4
+  `rename` gaps. Under question until re-measured: Fluent Bit's K1-K3 gaps and all its duplicates, Vector's K1-K3
+  duplicates. Unaffected: every VTOP cell; the claim and prediction of H4.5 are about VTOP only. Hosted before/after
+  runs: next item.
+- **Update 2026-12-25 (C78; hosted repeats, later engine build, `experiments/rq5-cloud/hosted-2026-12-24/`):** Vector
+  `acks` copytruncate gaps return with device-and-inode fingerprints and are 0 with `checksum`: caused by the setting.
+  Vector `disk-buffer` K4 gaps occur with both settings (cause not established). Fluent Bit K1-K3: 0 gaps with
+  `storage.checksum off` and a numeric `retry_limit`; with the original settings one smaller K2 run lost 1,413 of 400,000
+  lines with one buffered chunk rejected by its checksum, so the checksum is the likely cause (C79). VTOP: 0 gaps in every
+  repeat, 16,094 duplicates per K4 copytruncate run; v0.11.1's 0 there means no line was archived before a kill.
+  Checked with `analysis/scripts/december_repeats.py`.
 - Smoke: every tool 10,000 of 10,000, 0 duplicates. No torn object for any tool.
 - Limits: MinIO, not S3; the engine project's harness and checker; file source only (no syslog-spool variant, no
   OpenTelemetry Collector); correctness only (no throughput, CPU or latency); no power-cut survival; one host class.

@@ -28,7 +28,7 @@ Telemetry pipelines move records from **Kafka partitions, append-only log files 
 The paper's answer is VTOP. It binds each source range to a stored object and a manifest, advances the marker only after verifying the stored evidence, and re-checks that evidence before any commit made during crash recovery. This repository holds everything behind the paper's numbers.
 
 **Engine builds, kept apart.** Versions 1.0.x hold the evaluation of vtop-engine **v0.7.0** (6c8f386). Version 1.1.0 added a re-run of the same experiments on **v0.10.2** (0abf116) and a cloud evaluation on EC2 and Amazon S3, then re-ran everything on **v0.10.4** (be5b419). Version 1.2.0 re-runs every local experiment and every cloud stage on **v0.11.1** (a7b4491), which is the build the paper now reports ([what is new](#new-in-v120-vtop-engine-v0111)).
-- **v0.11.1 (a7b4491) is the primary build of v1.2.0.** Its results are in `results/*-v0111-*` and `analysis/v0111/`. v0.11.1 is v0.11.0 plus one fix (#932, 1 MiB writes for uncompressed objects); its archive path is pipelined (up to `max_concurrent_batches` batches in flight, ledger rows recorded in read order before upload, commits from the front of a seal-order queue).
+- **v0.11.1 (a7b4491) is the primary build since v1.2.0.** Its results are in `results/*-v0111-*` and `analysis/v0111/`. v0.11.1 is v0.11.0 plus one fix (#932, 1 MiB writes for uncompressed objects); its archive path is pipelined (up to `max_concurrent_batches` batches in flight, ledger rows recorded in read order before upload, commits from the front of a seal-order queue).
 - **v0.10.4 (be5b419), v0.10.2 (0abf116) and v0.7.0 (6c8f386) are archived builds.** They stay in the artifact, side by side with v0.11.1 and never merged with it. Every archive already published in v1.1.0 is kept byte for byte.
 - **v0.11.0 (cc91bcd) is a superseded replication:** its local campaign ran before v0.11.1 was released and is kept because `RESULTS.md` compares the two (`results/*-v0110-*`). No cloud stage ran on v0.11.0.
 - Every v0.7.0 file is unchanged from v1.0.4 (the v0.7.0 result archives hold the same files, re-packed with the owner `root`; see [Data](#data) for the redaction).
@@ -104,6 +104,10 @@ Every number is generated from the run records by `analysis/scripts/analyze.py -
 6. **The price is at-least-once delivery.**
    - Replay can duplicate objects.
    - Rolling back the ledger after a power loss produced a median of 108 duplicate objects, replaying 108.9% of the source bytes.
+
+## New in v1.3.0
+
+Same primary build (v0.11.1) and the same measured results as v1.2.0; every v1.2.0 result archive is byte-identical. New: random executions of the pipelined-path model beyond its exhaustive bound (`model/random_walk_v011.py`), five hosted repeats of the file and Kafka comparisons with their checker (`experiments/rq5-cloud/hosted-2026-12-24/`, `analysis/scripts/december_repeats.py`), and three redrawn charts that fixed axis limits had clipped. Details: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## New in v1.2.0: vtop-engine v0.11.1
 
@@ -214,6 +218,7 @@ The Confluent S3 Sink, Vector and Fluent Bit rows of RQ4 were not re-run: those 
 |---|---|---|
 | [`model/vtop_model.py`](model/vtop_model.py) | Bounded explicit-state model of one source unit. Actions: reads, uploads, verification, adapter commit, crash, ledger-tail loss, storage mutation, rewind and recovery holdback | §V-D |
 | [`model/vtop_model_v011.py`](model/vtop_model_v011.py) | v1.2.0: model of the pipelined archive path of v0.11.x (W batches in flight, one step per ledger row, front-only commits, kill or WAL-tail power loss); results in `model/results/20261122-v011-*` | §V-D, Table S5 |
+| [`model/random_walk_v011.py`](model/random_walk_v011.py) | v1.3.0: random executions of that model with up to 8 batches in flight; results in `model/results/20261225-v011-random-walk.*` | §V-D, supplement |
 | [`results/rq1-model-sweep.tar.gz`](results/) | 18 model configurations, including the counterexample traces (full table in `analysis/tables/rq1_model_full.tex`) | §V-D, Table 3 |
 | [`experiments/rq1-source-safety/`](experiments/rq1-source-safety/) and `results/rq1-v070-*.tar.gz` | Crash, outage, power-loss and Kafka fault injection: per-trial engine logs, ledgers (SQLite plus WAL, byte for byte), configurations and oracle verdicts | §VII-B, Table 4 |
 | [`experiments/rq2-corruption-recovery/`](experiments/rq2-corruption-recovery/) and `results/rq2-v070-tamper.tar.gz`, `results/rq2-v070-norecheck.tar.gz` | Nine evidence mutations under three verification modes (108 trials), and the no-re-check ablation (36 trials; build it from tag v0.7.0 with `code/norecheck.patch`) | §VII-C, Table 5 |
@@ -384,7 +389,7 @@ If you use this artifact, please cite the paper and the artifact. If you use the
   title        = {Research Artifact: A Verification-Bound Commit and Recovery Protocol for Heterogeneous Telemetry Archival},
   howpublished = {\url{https://github.com/allamiro/vtop-paper-artifact}},
   doi          = {10.5281/zenodo.24124443},
-  note         = {Version 1.2.0; results pinned to vtop-engine v0.11.1 (a7b4491); v0.10.4 (be5b419), v0.10.2 (0abf116) and v0.7.0 (6c8f386) archived},
+  note         = {Version 1.3.0; results pinned to vtop-engine v0.11.1 (a7b4491); v0.10.4 (be5b419), v0.10.2 (0abf116) and v0.7.0 (6c8f386) archived},
   year         = {2026}
 }
 

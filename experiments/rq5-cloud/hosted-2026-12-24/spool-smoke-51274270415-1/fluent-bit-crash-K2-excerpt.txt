@@ -1,0 +1,6 @@
+[2026/12/23 07:53:27.225] [ info] [storage] ver=1.5.5, type=memory+filesystem, sync=full, checksum=on, max_chunks_up=128
+[2026/12/23 07:53:27.232] [ warn] [output:s3:s3.0] retry_limit set to unlimited, capping to 5
+[2026/12/23 07:53:30.693] [ info] [storage] [cio file] invalid crc32 at 1-1798012409.136680628.flb//data/storage/tail.0/1-1798012409.136680628.flb
+[2026/12/23 07:53:30.693] [error] [storage] format check failed: tail.0/1-1798012409.136680628.flb
+[2026/12/23 07:53:30.698] [ info] [storage] ver=1.5.5, type=memory+filesystem, sync=full, checksum=on, max_chunks_up=128
+[2026/12/23 07:53:30.706] [ warn] [output:s3:s3.0] retry_limit set to unlimited, capping to 5

@@ -3,6 +3,28 @@
 Every version keeps the content of the versions before it. Results from different engine builds are
 kept in separate archives and tables and are never merged.
 
+## v1.3.0 (2026-12-25)
+
+The primary build and every measured result are those of v1.2.0 (vtop-engine **v0.11.1**, a7b4491). Every result archive
+published in v1.2.0 is kept byte for byte. This version adds later checks and corrects drawings and texts.
+
+**Added**
+- `model/random_walk_v011.py` with `model/results/20261225-v011-random-walk.{txt,json}`: 60,000 random executions of the
+  pipelined-path model with up to 4, 6 and 8 batches in flight, beyond the exhaustive bound of 3. No violation; the four
+  controls, each with one rule removed, violate in 33-78% of 4,000 executions. Sampling, not a proof.
+- `experiments/rq5-cloud/hosted-2026-12-24/`: results of five GitHub-hosted runs of the engine repository's file and Kafka
+  comparisons (`README.md`, `SHA256SUMS`), and `analysis/scripts/december_repeats.py`, which recounts four of them from
+  the stored objects (not included, for their size).
+  They qualify the EC2 round of v1.2.0: Vector's losses after copytruncate come from the fingerprint setting we used, its
+  934 lost Kafka records did not recur in ten runs, and Fluent Bit's kill losses likely come from the
+  `storage.checksum` setting we used. `RESULTS.md` and `hypotheses.md` (H4.5) carry the caveats.
+
+**Corrected**
+- Three charts in `analysis/v0111/figures/` were clipped by fixed axis limits: `rq3-throughput` (every BGL and HDFS bar),
+  `rq5-cost` and `rq5-wan` (one confidence interval each). `analyze.py` redraws them from the same data and now stops if an
+  interval is cut. `summary.json` and every table are byte-identical to v1.2.0.
+- The note in the batch state machine figure: a rewind re-reads no *committed* range (it said "archived").
+
 ## v1.2.0 (2026-12-23)
 
 Primary build: **vtop-engine v0.11.1** (a7b4491; v0.11.0 + #932), the build the paper now reports (decision D18).

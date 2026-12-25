@@ -1,0 +1,7 @@
+protocol W=4                     walks    20000 finished    20000 cut      0 widest 4 violations {'I1': 0, 'I2': 0, 'I5': 0}
+protocol W=6                     walks    20000 finished    20000 cut      0 widest 6 violations {'I1': 0, 'I2': 0, 'I5': 0}
+protocol W=8                     walks    20000 finished    20000 cut      0 widest 8 violations {'I1': 0, 'I2': 0, 'I5': 0}
+control: rows by task W=6        walks     4000 finished     2681 cut      0 widest 6 violations {'I1': 0, 'I2': 1319, 'I5': 0}
+control: no hold W=6             walks     4000 finished     2291 cut      0 widest 6 violations {'I1': 0, 'I2': 1709, 'I5': 0}
+control: no hand-back W=6        walks     4000 finished     1740 cut    110 widest 6 violations {'I1': 0, 'I2': 2150, 'I5': 0}
+control: any-order commit W=6    walks     4000 finished      878 cut      0 widest 6 violations {'I1': 0, 'I2': 3122, 'I5': 0}

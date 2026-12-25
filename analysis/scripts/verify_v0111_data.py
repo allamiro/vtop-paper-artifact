@@ -1275,7 +1275,7 @@ wr = {g: -PW["regions"][g]["native"]["blake3-readback"]["vs_size_only_pct"][0] f
 ws = {g: -PW["regions"][g]["native"]["sha256-store"]["vs_size_only_pct"][0] for g in PW["regions_by_rtt"]}
 dnv = lambda leg, c: P5["legs"][leg]["tput"][c]["done_mib_s"][0]  # noqa: E731
 BOTH = [
-    "release~0.11.1 (commit \\texttt{a7b4491})",                                          # Section VI
+    "release~v0.11.1 (commit \\texttt{a7b4491})",                                         # Section VI (C55: the one place the release is named)
     f"{tot('kills')} random kills and {tot('outages')}",                                    # RQ1
     f"{pl['power_cuts_dropping_commits']} of {pl['power_cuts']} cuts removed committed ledger transactions "
     f"({pl['power_cut_dropped_commits_total']} in all",
@@ -1306,7 +1306,7 @@ BOTH = [
     f"{max(PC['kill_duplicate_records']['ap-southeast-2'][PREF]):,} records".replace(",", "{,}"),
     f"up to {max(max(v) for v in (PC['kill_duplicate_records'][l]['vector'] for l in PC['kill_duplicate_records'])):,}".replace(",", "{,}"),
     f"Sydney ({round(PC['rtt_ms']['ap-southeast-2'])}\\,ms)",
-    "10{,}302{,}437", "121", "4.19\\,MB range",                                               # Section V (v011 model, finding)
+    "10{,}302{,}437", "4.19\\,MB range",                          # Section V (v011 model, finding); C57: the 121-state count is in Table S5
     ", ".join(str(round(PW["regions"][g]["rtt_ms_per_run_median"])) for g in PW["regions_by_rtt"][1:3]) + ", and "
     + str(round(PW["regions"]["ap-southeast-2"]["rtt_ms_per_run_median"])) + "\\,ms",
 ]

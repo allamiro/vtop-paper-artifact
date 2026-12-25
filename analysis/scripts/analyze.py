@@ -572,9 +572,12 @@ def rq3():
         ax.errorbar(x, meds, yerr=[lo, hi], fmt="none", ecolor="#0b0b0b", elinewidth=0.6, capsize=1.2)
     ax.set_xticks(range(len(big)), [d.upper() if d != "ssh" else "SSH" for d in big])
     ax.set_ylabel("Throughput (MiB/s)")
-    # full scale with a labelled top tick, so every bar's end can be read against the grid
-    ax.set_ylim(0, 400)
-    ax.set_yticks(range(0, 401, 100))
+    # full scale with a labelled top tick, so every bar's end can be read against the grid; the top follows the data
+    # (a fixed 400 clipped the v0.11.1 bars)
+    peak = max(boot_median(tput[(d, v)])[2] for d in big for v in variants)
+    top = max(400, int(np.ceil(peak / 100)) * 100)
+    ax.set_ylim(0, top)
+    ax.set_yticks(range(0, top + 1, 100))
     ax.yaxis.grid(True, color="#e6e5e0", linewidth=0.5)
     ax.xaxis.grid(False)
     ax.set_axisbelow(True)
@@ -1229,12 +1232,14 @@ def rq5_cost():
                          c["sha256-store"]["change_vs_size_only_pct"], c["blake3-readback"]["change_vs_size_only_pct"]))
     lines += [r"\bottomrule", r"\end{tabular}"]
     (OUT_T / "rq5_cost.tex").write_text("\n".join(lines) + "\n")
-    slowdown_bars(bars, "rq5-cost.pdf", ylim=(-16, 38))
+    slowdown_bars(bars, "rq5-cost.pdf", ylim=(-24, 28))
 
 
 def slowdown_bars(groups, name, ylim):
     """Fig. 4 style: slowdown vs size-only (= -change), store SHA-256 vs BLAKE3 read-back, median with 95% CI."""
     V = [("Store SHA-256", COLORS[0], HATCH[0]), ("BLAKE3 read-back", COLORS[1], HATCH[1])]
+    ends = [-e for g in groups for c in g[1:] for e in c[1:]]
+    assert ylim[0] < min(ends) and max(ends) < ylim[1], f"{name}: a confidence interval is clipped by {ylim}"
     fig, ax = plt.subplots(figsize=(W1, 1.95))
     w = 0.36
     for j, (lab, col, h) in enumerate(V):
@@ -1341,11 +1346,13 @@ def rq5_wan():
                     markeredgecolor="white", markeredgewidth=0.6, linestyle="none", elinewidth=0.7, capsize=1.4,
                     label=lab)
     for xi, g in zip(x, order):
-        ax.text(xi, -3.2, short.get(g, g).replace("\\~a", "ã"), ha="center", va="top", fontsize=6.2, color="#52514e")
+        ax.text(xi, -5.6, short.get(g, g).replace("\\~a", "ã"), ha="center", va="top", fontsize=6.2, color="#52514e")
     ax.axhline(0, color="#52514e", lw=0.6)
     ax.set_xlabel("Measured round trip to the bucket (ms)")
     ax.set_ylabel("Slowdown vs size-only (%)")
-    ax.set_xlim(40, 220); ax.set_ylim(-8, 42); ax.set_yticks(range(0, 41, 10))
+    ends = [-e for g in order for m in ("sha256-store", "blake3-readback") for e in nat[g][m]["vs_size_only_pct"][1:]]
+    ax.set_xlim(40, 220); ax.set_ylim(-11, 46); ax.set_yticks(range(0, 41, 10))
+    assert -5 < min(ends) and max(ends) < 46, "rq5-wan.pdf: a confidence interval is clipped or meets a region label"
     ax.legend(ncol=2, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.18), handlelength=1.2,
               columnspacing=1.4)
     fig.tight_layout(pad=0.3)
